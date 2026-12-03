@@ -310,6 +310,18 @@ $C.@PageOverlay {
       // =====================================================
       //  CALENDAR GRID (30 days, 6 rows x 5 cols)
       // =====================================================
+      Group #DetailsPanel {
+        Anchor: (Height: 230); LayoutMode: Top; Visible: false;
+        Background: #111a2e; Padding: (Full: 10);
+        Group { Anchor: (Height: 30); LayoutMode: Left;
+          Label #DetailsTitle { Style: @WhiteBold; FlexWeight: 1; Text: ""; }
+          TextButton #DetailsClose { Anchor: (Width: 120, Height: 26); Style: @ReturnBtnStyle; Text: "Close"; }
+        }
+        Label #DetailsSummary { Anchor: (Height: 22); Style: @Gold; Text: ""; }
+        Label #DetailsDescription { Anchor: (Height: 26); Style: @White; Text: ""; }
+        Label #DetailsEmpty { Anchor: (Height: 22); Style: @Gray; Visible: false; Text: ""; }
+        Group #DetailsItems { FlexWeight: 1; LayoutMode: TopScrolling; ScrollbarStyle: $C.@DefaultScrollbarStyle; }
+      }
       Group #CalendarContent {
         FlexWeight: 1;
         LayoutMode: TopScrolling;
@@ -331,14 +343,15 @@ $C.@PageOverlay {
             Group #Day1Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day1Icon1 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day1Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day1Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day1Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group #Day1Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day1Icon2 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day1Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day1Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day1Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group { FlexWeight: 1; }
+            TextButton #Day1Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day1Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -355,14 +368,15 @@ $C.@PageOverlay {
             Group #Day2Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day2Icon1 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day2Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day2Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day2Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group #Day2Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day2Icon2 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day2Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day2Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day2Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group { FlexWeight: 1; }
+            TextButton #Day2Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day2Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -379,14 +393,15 @@ $C.@PageOverlay {
             Group #Day3Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day3Icon1 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day3Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day3Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day3Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group #Day3Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day3Icon2 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day3Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day3Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day3Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group { FlexWeight: 1; }
+            TextButton #Day3Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day3Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -403,14 +418,15 @@ $C.@PageOverlay {
             Group #Day4Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day4Icon1 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day4Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day4Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day4Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group #Day4Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day4Icon2 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day4Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day4Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day4Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group { FlexWeight: 1; }
+            TextButton #Day4Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day4Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -427,14 +443,15 @@ $C.@PageOverlay {
             Group #Day5Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day5Icon1 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day5Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day5Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day5Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group #Day5Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1);
               ItemIcon #Day5Icon2 { Anchor: (Width: 20, Height: 20); }
               Group { Anchor: (Width: 3); }
-              Label #Day5Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; }
+              Label #Day5Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day5Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; }
             }
             Group { FlexWeight: 1; }
+            TextButton #Day5Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day5Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
         }
@@ -445,9 +462,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day6Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day6Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day6Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day6Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day6Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day6Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day6Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day6Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day6Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day6Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day6Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day6Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day6Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day6Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day6Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day6Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day6Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day6Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day6Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day6Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -455,9 +473,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day7Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day7Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day7Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day7Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day7Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day7Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day7Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day7Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day7Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day7Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day7Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day7Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day7Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day7Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day7Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day7Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day7Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day7Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day7Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day7Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -465,9 +484,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day8Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day8Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day8Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day8Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day8Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day8Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day8Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day8Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day8Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day8Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day8Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day8Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day8Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day8Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day8Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day8Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day8Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day8Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day8Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day8Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -475,9 +495,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day9Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day9Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day9Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day9Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day9Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day9Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day9Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day9Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day9Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day9Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day9Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day9Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day9Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day9Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day9Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day9Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day9Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day9Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day9Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day9Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -485,9 +506,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day10Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day10Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day10Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day10Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day10Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day10Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day10Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day10Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day10Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day10Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day10Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day10Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day10Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day10Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day10Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day10Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day10Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day10Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day10Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day10Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
         }
@@ -498,9 +520,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day11Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day11Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day11Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day11Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day11Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day11Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day11Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day11Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day11Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day11Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day11Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day11Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day11Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day11Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day11Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day11Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day11Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day11Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day11Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day11Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -508,9 +531,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day12Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day12Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day12Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day12Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day12Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day12Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day12Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day12Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day12Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day12Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day12Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day12Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day12Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day12Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day12Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day12Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day12Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day12Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day12Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day12Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -518,9 +542,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day13Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day13Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day13Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day13Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day13Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day13Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day13Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day13Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day13Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day13Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day13Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day13Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day13Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day13Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day13Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day13Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day13Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day13Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day13Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day13Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -528,9 +553,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day14Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day14Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day14Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day14Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day14Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day14Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day14Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day14Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day14Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day14Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day14Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day14Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day14Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day14Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day14Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day14Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day14Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day14Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day14Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day14Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -538,9 +564,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day15Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day15Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day15Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day15Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day15Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day15Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day15Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day15Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day15Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day15Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day15Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day15Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day15Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day15Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day15Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day15Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day15Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day15Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day15Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day15Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
         }
@@ -551,9 +578,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day16Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day16Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day16Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day16Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day16Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day16Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day16Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day16Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day16Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day16Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day16Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day16Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day16Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day16Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day16Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day16Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day16Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day16Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day16Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day16Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -561,9 +589,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day17Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day17Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day17Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day17Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day17Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day17Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day17Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day17Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day17Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day17Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day17Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day17Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day17Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day17Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day17Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day17Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day17Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day17Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day17Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day17Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -571,9 +600,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day18Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day18Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day18Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day18Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day18Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day18Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day18Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day18Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day18Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day18Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day18Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day18Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day18Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day18Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day18Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day18Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day18Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day18Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day18Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day18Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -581,9 +611,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day19Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day19Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day19Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day19Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day19Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day19Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day19Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day19Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day19Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day19Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day19Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day19Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day19Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day19Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day19Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day19Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day19Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day19Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day19Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day19Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -591,9 +622,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day20Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day20Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day20Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day20Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day20Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day20Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day20Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day20Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day20Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day20Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day20Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day20Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day20Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day20Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day20Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day20Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day20Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day20Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day20Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day20Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
         }
@@ -604,9 +636,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day21Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day21Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day21Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day21Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day21Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day21Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day21Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day21Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day21Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day21Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day21Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day21Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day21Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day21Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day21Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day21Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day21Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day21Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day21Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day21Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -614,9 +647,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day22Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day22Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day22Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day22Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day22Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day22Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day22Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day22Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day22Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day22Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day22Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day22Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day22Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day22Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day22Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day22Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day22Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day22Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day22Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day22Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -624,9 +658,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day23Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day23Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day23Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day23Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day23Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day23Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day23Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day23Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day23Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day23Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day23Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day23Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day23Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day23Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day23Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day23Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day23Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day23Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day23Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day23Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -634,9 +669,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day24Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day24Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day24Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day24Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day24Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day24Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day24Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day24Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day24Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day24Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day24Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day24Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day24Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day24Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day24Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day24Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day24Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day24Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day24Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day24Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -644,9 +680,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day25Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day25Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day25Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day25Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day25Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day25Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day25Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day25Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day25Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day25Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day25Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day25Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day25Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day25Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day25Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day25Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day25Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day25Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day25Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day25Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
         }
@@ -657,9 +694,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day26Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day26Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day26Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day26Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day26Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day26Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day26Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day26Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day26Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day26Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day26Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day26Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day26Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day26Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day26Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day26Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day26Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day26Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day26Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day26Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -667,9 +705,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day27Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day27Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day27Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day27Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day27Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day27Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day27Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day27Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day27Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day27Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day27Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day27Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day27Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day27Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day27Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day27Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day27Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day27Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day27Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day27Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -677,9 +716,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day28Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day28Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day28Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day28Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day28Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day28Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day28Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day28Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day28Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day28Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day28Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day28Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day28Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day28Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day28Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day28Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day28Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day28Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day28Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day28Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -687,9 +727,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day29Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day29Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day29Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day29Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day29Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day29Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day29Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day29Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day29Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day29Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day29Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day29Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day29Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day29Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day29Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day29Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day29Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day29Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day29Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day29Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
           Group { Anchor: (Width: 4); }
@@ -697,9 +738,10 @@ $C.@PageOverlay {
             Group { LayoutMode: Left; Anchor: (Height: 18); Label #Day30Day { Style: @DayNum; FlexWeight: 1; Text: ""; } Label #Day30Status { Style: @StatusLocked; Anchor: (Width: 60); Text: ""; } }
             Group { Anchor: (Height: 2); }
             Group { LayoutMode: Left; Anchor: (Height: 16); Label #Day30Coins { Style: @CoinLabel; Anchor: (Width: 90); Text: ""; } Label #Day30Xp { Style: @XpLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day30Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day30Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day30Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
-            Group #Day30Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day30Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day30Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } }
+            Group #Day30Item1 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day30Icon1 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day30Item1Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day30Item1Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
+            Group #Day30Item2 { Anchor: (Height: 22); Visible: false; LayoutMode: Left; Padding: (Top: 1); ItemIcon #Day30Icon2 { Anchor: (Width: 20, Height: 20); } Group { Anchor: (Width: 3); } Label #Day30Item2Name { Style: @ItemLabel; FlexWeight: 1; Text: ""; } Label #Day30Item2Qty { Style: @ItemLabel; Anchor: (Width: 44); Text: ""; } }
             Group { FlexWeight: 1; }
+            TextButton #Day30Details { Anchor: (Height: 22); Style: @ReturnBtnStyle; Text: "Details"; }
             TextButton #Day30Btn { Anchor: (Height: 24); Text: ""; Visible: false; Style: @ClaimBtnStyle; }
           }
         }

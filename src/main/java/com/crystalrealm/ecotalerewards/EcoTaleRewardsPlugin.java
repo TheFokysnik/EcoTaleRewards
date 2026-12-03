@@ -55,12 +55,12 @@ import java.util.concurrent.TimeUnit;
  *   <li>JSON storage, full RU/EN localization</li>
  * </ul>
  *
- * @version 1.2.0
+ * @version 1.2.13
  */
 public class EcoTaleRewardsPlugin extends JavaPlugin {
 
     private static final PluginLogger LOGGER = PluginLogger.forEnclosingClass();
-    private static final String VERSION = "1.2.0";
+    private static final String VERSION = "1.2.13";
 
     // ── Services ────────────────────────────────────────────
     private ConfigManager      configManager;
@@ -89,6 +89,9 @@ public class EcoTaleRewardsPlugin extends JavaPlugin {
         LOGGER.info("═══════════════════════════════════════");
         LOGGER.info("  EcoTaleRewards v{} — setup", VERSION);
         LOGGER.info("═══════════════════════════════════════");
+
+        // 0. Metrics
+        new com.crystalrealm.ecotalerewards.metrics.HStats("5d86bc0b-7b89-4c68-845c-19a595f0675a", VERSION);
 
         // 1. Config
         configManager = new ConfigManager(getDataDirectory());
@@ -126,8 +129,8 @@ public class EcoTaleRewardsPlugin extends JavaPlugin {
                 configManager, langManager, calendarService, streakService,
                 returnService, rewardService, antiAbuse, storage, VERSION
         );
-        getCommandRegistry().registerCommand(rewardsCmd);
-        getCommandRegistry().registerCommand(new com.crystalrealm.ecotalerewards.commands.CalendarCommand(rewardsCmd));
+        registerCmd(rewardsCmd);
+        registerCmd(new com.crystalrealm.ecotalerewards.commands.CalendarCommand(rewardsCmd));
         LOGGER.info("Registered /rewards and /calendar commands.");
 
         // 10. Player join event listener
@@ -232,7 +235,7 @@ public class EcoTaleRewardsPlugin extends JavaPlugin {
         // PlayerReadyEvent fires when the player entity is fully loaded.
         // Try register() first (present in all stubs), fallback to registerGlobal().
         try {
-            getEventRegistry().register(PlayerReadyEvent.class, this::handlePlayerReady);
+            getEventRegistry().registerGlobal(PlayerReadyEvent.class, this::handlePlayerReady);
             LOGGER.info("Player join listener registered via EventRegistry.register().");
         } catch (Exception | NoSuchMethodError | NoClassDefFoundError e) {
             LOGGER.warn("EventRegistry.register() failed: {} — trying registerGlobal fallback...", e.getMessage());
@@ -369,7 +372,7 @@ public class EcoTaleRewardsPlugin extends JavaPlugin {
         }
 
         // Auto-open calendar GUI only ONCE per day (first login of the day)
-        if (!data.hasAutoGuiShownToday()) {
+        if (config.getGeneral().isAutoOpenGuiOnJoin() && !data.hasAutoGuiShownToday()) {
             data.markAutoGuiShown();
             HytaleServer.SCHEDULED_EXECUTOR.schedule(
                     () -> openCalendarGuiForPlayer(player, playerUuid),
@@ -437,4 +440,17 @@ public class EcoTaleRewardsPlugin extends JavaPlugin {
     @Nonnull public RewardService       getRewardService()   { return rewardService; }
     @Nonnull public AntiAbuseGuard      getAntiAbuse()       { return antiAbuse; }
     @Nonnull public String              getVersion()         { return VERSION; }
+
+    // ══════════════════════════════════════════════════════════════
+    //  Command registration
+    // ══════════════════════════════════════════════════════════════
+
+    /** Commands disable generated gates in their constructors, before parent attachment.
+     * Documented permissions are checked by the command handlers through PermissionResolver.
+     */
+    private void registerCmd(com.hypixel.hytale.server.core.command.system.AbstractCommand cmd) {
+        getCommandRegistry().registerCommand(cmd);
+    }
+
+
 }

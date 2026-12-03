@@ -1,7 +1,7 @@
 {
     "Group": "com.crystalrealm",
     "Name": "EcoTaleRewards",
-    "Version": "1.2.0",
+  "Version": "1.2.13",
     "Description": "Daily login calendar, streak system, and return rewards — MMORPG retention mechanics for Hytale servers.",
     "Main": "com.crystalrealm.ecotalerewards.EcoTaleRewardsPlugin",
     "IncludesAssetPack": true,
@@ -11,11 +11,16 @@
             "Url": "https://hytale-server.pro-gamedev.ru"
         }
     ],
-    "ServerVersion": "2026.02.17-255364b8e",
-    "Dependencies": {
-        "Ecotale:Ecotale": ">=1.0.0"
-    },
+    "ServerVersion": ">=0.7.2",
+    "Dependencies": {},
     "OptionalDependencies": {
-        "LuckPerms:LuckPerms": "*"
+        "LuckPerms:LuckPerms": "*",
+        "Ecotale:Ecotale": "*",
+        "com.hyperperms:HyperPerms": "*",
+        "Sennecoolgames:EconomyAPI": "*",
+        "Zuxaw:RPGLeveling": "*",
+        "com.airijko:endlessleveling": "*",
+        "Airijko:EndlessLevelingCore": "*",
+        "Ziggfreed:MMOSkillTree": "*"
     }
 }

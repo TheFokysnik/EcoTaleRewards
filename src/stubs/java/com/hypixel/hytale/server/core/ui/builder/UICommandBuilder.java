@@ -1,6 +1,7 @@
 package com.hypixel.hytale.server.core.ui.builder;
 
 import javax.annotation.Nonnull;
+import java.util.List;
 
 /**
  * UI command builder for interactive custom UI pages.
@@ -28,6 +29,10 @@ public class UICommandBuilder {
 
     @Nonnull
     public UICommandBuilder set(@Nonnull String selectorDotProperty, float value) { return this; }
+
+    /** Set a list property, e.g. DropdownBox entries. */
+    @Nonnull
+    public UICommandBuilder set(@Nonnull String selectorDotProperty, @Nonnull List<?> value) { return this; }
 
     @Nonnull
     public UICommandBuilder clear(@Nonnull String selector) { return this; }

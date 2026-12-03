@@ -6,7 +6,7 @@
   </p>
 
 ![Hytale Server Mod](https://img.shields.io/badge/Hytale-Server%20Mod-0ea5e9?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-1.2.0-10b981?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-1.2.13-10b981?style=for-the-badge)
 ![Java](https://img.shields.io/badge/Java-17+-f97316?style=for-the-badge&logo=openjdk&logoColor=white)
 ![License](https://img.shields.io/badge/license-MIT-a855f7?style=for-the-badge)
 ![Ecotale](https://img.shields.io/badge/Ecotale-1.0.7-6366f1?style=for-the-badge)
@@ -14,6 +14,31 @@
   <br>
   
   </div>
+
+## Admin calendar editor — 1.2.13
+
+Open `/rewards admin` → **Calendar**. Use the day dropdown or arrows to select a day. Edit coins, XP, description and semicolon-separated commands. On the right, enter an item name or ID and click **Search**; browse results with the picker arrows, choose an item, set its quantity and click **+ Add**. The preview shows its icon, display name and stored ID.
+
+The left-hand list shows four rewards per page, with arrows to reach every additional item and **×** to remove any individual reward. Switching days/tabs and adding/removing items preserves independent per-day drafts without changing live rewards. Click **Save Day** for each edited day to apply it. Unsaved drafts are discarded when the page closes or configuration reloads. **Save Data** saves player progress, not calendar drafts.
+
+Item selection no longer leaves the interface stuck on **Loading...**. Existing reward configurations, calendar reset behavior and player statistics remain compatible.
+
+## Calendar improvements — 1.2.12
+
+Reward items now use their in-game translated names, with English/readable-name fallbacks for missing translations. Select **Details** on any calendar day to see all its items in a scrollable list with icons and quantities. This is a preview, not a claim. The admin calendar editor also displays the complete item list; stored item IDs and existing reward configurations remain unchanged.
+
+### Reset only a player's calendar
+
+Open `/rewards admin` → **General → Actions**, enter an **online player name or an existing player's UUID**, click **Reset Calendar**, then confirm the displayed UUID. Alternatively:
+
+```text
+/rewards resetcalendar <UUID|online-name>
+/rewards resetcalendar <UUID> confirm
+```
+
+Requires `ecotalerewards.admin`. This clears the calendar's claimed-day marks and returns it to Day 1. It preserves the current/longest streak, lifetime claim count, login and claim history, pending return rewards, and session/anti-abuse state. **Daily claim limits still apply**: resetting the calendar does not grant a second claim that day. An offline reset starts on Day 1 at the next login; normal absence-based streak/return rules still apply independently.
+
+Existing data needs no manual migration. Back up data before updating. **Do not use the legacy `/rewards reset <UUID>` for this purpose: it deletes the player's entire Rewards record.** No additional mandatory plugins are required.
   
 ---
 
@@ -244,12 +269,15 @@ Ore_Cobalt:3
 
 ## Building from Source
 
-```bash
-# Requires Java 17+ and Gradle
-./gradlew build
+Use JDK 25 and a Hytale Server 0.7.2 JAR from your installation. Place it at `libs/HytaleServer.jar` in the checkout or supply its path as shown below. On Windows, use `gradlew.bat`.
 
-# Output: build/libs/EcoTaleRewards-1.1.3.jar
+```bash
+./gradlew jar -PhytaleServerJar=/path/to/HytaleServer.jar
 ```
+
+The build writes `build/libs/EcoTaleRewards-1.2.13.jar`.
+
+Use `build` in place of `jar` to run the calendar checks as well.
 
 ## Changelog
 

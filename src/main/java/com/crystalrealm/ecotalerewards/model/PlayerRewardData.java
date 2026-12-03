@@ -30,6 +30,9 @@ public final class PlayerRewardData {
     @Nullable
     private LocalDate lastClaimDate;
 
+    /** Calendar-only admin restart, consumed by the next login or successful claim. */
+    @Nullable private LocalDate calendarResetDate;
+
     /** Total rewards claimed all-time. */
     private int totalClaimed;
 
@@ -75,6 +78,7 @@ public final class PlayerRewardData {
     public int getLongestStreak() { return longestStreak; }
     @Nullable public LocalDate getLastLoginDate() { return lastLoginDate; }
     @Nullable public LocalDate getLastClaimDate() { return lastClaimDate; }
+    @Nullable public LocalDate getCalendarResetDate() { return calendarResetDate; }
     public int getTotalClaimed() { return totalClaimed; }
     @Nonnull public Set<Integer> getClaimedDays() { return Collections.unmodifiableSet(claimedDays); }
     public boolean isPendingReturnReward() { return pendingReturnReward; }
@@ -109,6 +113,7 @@ public final class PlayerRewardData {
     public void setLongestStreak(int longestStreak) { this.longestStreak = longestStreak; }
     public void setLastLoginDate(@Nullable LocalDate lastLoginDate) { this.lastLoginDate = lastLoginDate; }
     public void setLastClaimDate(@Nullable LocalDate lastClaimDate) { this.lastClaimDate = lastClaimDate; }
+    public void setCalendarResetDate(@Nullable LocalDate date) { this.calendarResetDate = date; }
     public void setTotalClaimed(int totalClaimed) { this.totalClaimed = totalClaimed; }
     public void setPendingReturnReward(boolean pending) { this.pendingReturnReward = pending; }
     public void setAbsenceDays(int absenceDays) { this.absenceDays = absenceDays; }
@@ -150,6 +155,20 @@ public final class PlayerRewardData {
     public void resetCalendar() {
         currentDay = 1;
         claimedDays.clear();
+    }
+
+    /** Does not change streaks, statistics, return rewards or anti-abuse counters. */
+    public void restartCalendar(@Nonnull LocalDate today) {
+        resetCalendar();
+        calendarResetDate = today;
+    }
+
+    /** Restore only calendar state if persistence of an admin restart fails. */
+    public void restoreCalendar(int day, Set<Integer> claimed, @Nullable LocalDate resetDate) {
+        currentDay = day;
+        claimedDays.clear();
+        claimedDays.addAll(claimed);
+        calendarResetDate = resetDate;
     }
 
     @Override

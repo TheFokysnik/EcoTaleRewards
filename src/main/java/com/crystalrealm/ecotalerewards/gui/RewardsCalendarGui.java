@@ -149,7 +149,12 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
         for (int i = 1; i <= MAX_DAYS; i++) {
             events.addEventBinding(CustomUIEventBindingType.Activating, "#Day" + i + "Btn",
                     new EventData().append(KEY_ACTION, "day_claim").append(KEY_SLOT, String.valueOf(i)));
+            events.addEventBinding(CustomUIEventBindingType.Activating, "#Day" + i + "Details",
+                    new EventData().append(KEY_ACTION, "day_info").append(KEY_SLOT, String.valueOf(i)));
         }
+
+        events.addEventBinding(CustomUIEventBindingType.Activating, "#DetailsClose",
+                new EventData().append(KEY_ACTION, "close_details"));
 
         // Return reward claim
         events.addEventBinding(CustomUIEventBindingType.Activating, "#ReturnClaimBtn",
@@ -186,6 +191,11 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
             case "day_claim"    -> handleDayClaim(data.slot);
             case "claim_return" -> handleReturnClaim();
             case "day_info"     -> handleDayInfo(data.slot);
+            case "close_details" -> {
+                UICommandBuilder cmd = new UICommandBuilder();
+                cmd.set("#DetailsPanel.Visible", false);
+                sendUpdate(cmd);
+            }
         }
     }
 
@@ -208,72 +218,74 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
 
     private void handleClaim() {
         PlayerRewardData prd = storage.loadOrCreate(playerUuid);
-        LocalDate today = LocalDate.now();
+        synchronized (prd) {
+            LocalDate today = LocalDate.now();
 
-        // Anti-abuse check
-        String abuseReason = antiAbuse.checkCanClaim(prd, today);
-        if (abuseReason != null) {
-            String msg = switch (abuseReason) {
-                case "min_online"  -> L("error.min_online",
-                        "minutes", String.valueOf(config.getAntiAbuse().getMinOnlineMinutes()));
-                case "cooldown"    -> L("error.cooldown");
-                case "max_claims"  -> L("error.max_claims");
-                default            -> L("error.generic");
-            };
-            refreshPage(msg, null);
-            return;
+            // Anti-abuse check
+            String abuseReason = antiAbuse.checkCanClaim(prd, today);
+            if (abuseReason != null) {
+                String msg = switch (abuseReason) {
+                    case "min_online"  -> L("error.min_online",
+                            "minutes", String.valueOf(config.getAntiAbuse().getMinOnlineMinutes()));
+                    case "cooldown"    -> L("error.cooldown");
+                    case "max_claims"  -> L("error.max_claims");
+                    default            -> L("error.generic");
+                };
+                refreshPage(msg, null);
+                return;
+            }
+
+            // Calendar check
+            if (!calendarService.canClaim(prd, today)) {
+                refreshPage(L("error.already_claimed"), null);
+                return;
+            }
+
+            int day = prd.getCurrentDay();
+            RewardDay rewardDay = calendarService.getRewardForDay(day);
+            if (rewardDay == null) {
+                refreshPage(L("error.no_reward"), null);
+                return;
+            }
+
+            // Increment streak
+            streakService.incrementStreak(prd);
+            double streakMult = streakService.calculateMultiplier(prd.getStreak());
+            double vipMult = rewardService.getVipMultiplier(playerUuid, null);
+
+            // Register ECS context so RewardService can access Player entity for inventory
+            rewardService.registerPlayerContext(savedRef, savedStore);
+            rewardService.issueDayReward(playerUuid, rewardDay, vipMult, streakMult);
+
+            // Mark claimed
+            calendarService.markClaimed(prd, day, today);
+            antiAbuse.recordClaim(playerUuid);
+
+            // Check milestone
+            StreakMilestone milestone = streakService.checkMilestone(prd.getStreak());
+            if (milestone != null) {
+                rewardService.issueMilestoneReward(playerUuid, milestone, vipMult);
+            }
+
+            // Save
+            storage.savePlayer(playerUuid);
+
+            // Build success message
+            String coinStr = MessageUtil.formatCoins(rewardDay.getCoins());
+            String msg = L("success.claimed", "day", String.valueOf(day),
+                    "coins", coinStr, "xp", String.valueOf(rewardDay.getXp()));
+            if (!rewardDay.getItems().isEmpty()) {
+                msg += " + " + formatItemsShort(rewardDay.getItems());
+            }
+
+            if (milestone != null) {
+                msg += " " + L("success.milestone",
+                        "days", String.valueOf(milestone.getDays()),
+                        "bonus", MessageUtil.formatCoins(milestone.getBonusCoins()));
+            }
+
+            refreshPage(null, msg);
         }
-
-        // Calendar check
-        if (!calendarService.canClaim(prd, today)) {
-            refreshPage(L("error.already_claimed"), null);
-            return;
-        }
-
-        int day = prd.getCurrentDay();
-        RewardDay rewardDay = calendarService.getRewardForDay(day);
-        if (rewardDay == null) {
-            refreshPage(L("error.no_reward"), null);
-            return;
-        }
-
-        // Increment streak
-        streakService.incrementStreak(prd);
-        double streakMult = streakService.calculateMultiplier(prd.getStreak());
-        double vipMult = rewardService.getVipMultiplier(playerUuid, null);
-
-        // Register ECS context so RewardService can access Player entity for inventory
-        rewardService.registerPlayerContext(savedRef, savedStore);
-        rewardService.issueDayReward(playerUuid, rewardDay, vipMult, streakMult);
-
-        // Mark claimed
-        calendarService.markClaimed(prd, day, today);
-        antiAbuse.recordClaim(playerUuid);
-
-        // Check milestone
-        StreakMilestone milestone = streakService.checkMilestone(prd.getStreak());
-        if (milestone != null) {
-            rewardService.issueMilestoneReward(playerUuid, milestone, vipMult);
-        }
-
-        // Save
-        storage.savePlayer(playerUuid);
-
-        // Build success message
-        String coinStr = MessageUtil.formatCoins(rewardDay.getCoins());
-        String msg = L("success.claimed", "day", String.valueOf(day),
-                "coins", coinStr, "xp", String.valueOf(rewardDay.getXp()));
-        if (!rewardDay.getItems().isEmpty()) {
-            msg += " + " + formatItemsShort(rewardDay.getItems());
-        }
-
-        if (milestone != null) {
-            msg += " " + L("success.milestone",
-                    "days", String.valueOf(milestone.getDays()),
-                    "bonus", MessageUtil.formatCoins(milestone.getBonusCoins()));
-        }
-
-        refreshPage(null, msg);
     }
 
     // ── Claim return reward ─────────────────────────────────
@@ -303,39 +315,22 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
 
     private void handleDayInfo(String slotStr) {
         int day = parseSlot(slotStr);
-        if (day < 1 || day > MAX_DAYS) return;
-
-        RewardDay rewardDay = calendarService.getRewardForDay(day);
-        if (rewardDay == null) return;
-
-        PlayerRewardData prd = storage.loadOrCreate(playerUuid);
-        Map<Integer, DayStatus> statuses = calendarService.getDayStatuses(prd);
-        DayStatus status = statuses.getOrDefault(day, DayStatus.LOCKED);
-
-        String sText = L("day.status." + status.getId());
-        String info = L("gui.day_info",
-                "day", String.valueOf(day),
-                "coins", MessageUtil.formatCoins(rewardDay.getCoins()),
-                "xp", String.valueOf(rewardDay.getXp()),
-                "status", sText);
-        if (!rewardDay.getItems().isEmpty()) {
-            info += " | " + formatItemsShort(rewardDay.getItems());
-        }
-
-        try {
-            UICommandBuilder cmd = new UICommandBuilder();
-            cmd.set("#SuccessBanner.Visible", true);
-            cmd.set("#SuccessText.Text", stripForUI(info));
-            cmd.set("#ErrorBanner.Visible", false);
-            sendUpdate(cmd);
-        } catch (Exception e) {
-            LOGGER.warn("[dayInfo] sendUpdate failed: {}", e.getMessage());
-        }
+        if (day < 1 || day > Math.min(MAX_DAYS, calendarService.getTotalDays())) return;
+        RewardDay reward = calendarService.getRewardForDay(day);
+        if (reward == null) return;
+        UICommandBuilder cmd = new UICommandBuilder();
+        cmd.set("#DetailsPanel.Visible", true);
+        cmd.set("#DetailsTitle.Text", L("gui.details_title", "day", String.valueOf(day)));
+        cmd.set("#DetailsSummary.Text", L("gui.details_summary",
+                "coins", MessageUtil.formatCoins(reward.getCoins()), "xp", String.valueOf(reward.getXp())));
+        cmd.set("#DetailsDescription.Text", stripForUI(reward.getDescription()));
+        cmd.set("#DetailsClose.Text", L("gui.details_close"));
+        cmd.set("#DetailsEmpty.Visible", reward.getItems().isEmpty());
+        cmd.set("#DetailsEmpty.Text", L("gui.details_empty"));
+        RewardItems.render(cmd, "#DetailsItems", "DetailRewardItem", reward.getItems(), playerRef.getLanguage());
+        sendUpdate(cmd);
     }
 
-    // ════════════════════════════════════════════════════════
-    //  REFRESH PAGE (sendUpdate — no Loading!)
-    // ════════════════════════════════════════════════════════
 
     private void refreshPage(@Nullable String error, @Nullable String success) {
         try {
@@ -404,23 +399,23 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
                 // Item 1
                 cmd.set(prefix + "Item1.Visible", true);
                 String icon1Id = extractItemNameForIcon(rd.getItems().get(0));
+                cmd.set(prefix + "Icon1.Visible", icon1Id != null);
                 if (icon1Id != null) {
                     cmd.set(prefix + "Icon1.ItemId", icon1Id);
                 }
-                cmd.set(prefix + "Item1Name.Text", formatSingleItem(rd.getItems().get(0)));
+                cmd.set(prefix + "Item1Name.Text", RewardItems.name(RewardItems.parse(rd.getItems().get(0)).itemId(), playerRef.getLanguage()));
+                cmd.set(prefix + "Item1Qty.Text", "×" + RewardItems.parse(rd.getItems().get(0)).quantity());
 
                 // Item 2
                 if (rd.getItems().size() >= 2) {
                     cmd.set(prefix + "Item2.Visible", true);
                     String icon2Id = extractItemNameForIcon(rd.getItems().get(1));
+                    cmd.set(prefix + "Icon2.Visible", icon2Id != null);
                     if (icon2Id != null) {
                         cmd.set(prefix + "Icon2.ItemId", icon2Id);
                     }
-                    String item2Text = formatSingleItem(rd.getItems().get(1));
-                    if (rd.getItems().size() > 2) {
-                        item2Text += " +" + (rd.getItems().size() - 2);
-                    }
-                    cmd.set(prefix + "Item2Name.Text", item2Text);
+                    cmd.set(prefix + "Item2Name.Text", RewardItems.name(RewardItems.parse(rd.getItems().get(1)).itemId(), playerRef.getLanguage()));
+                    cmd.set(prefix + "Item2Qty.Text", "×" + RewardItems.parse(rd.getItems().get(1)).quantity());
                 } else {
                     cmd.set(prefix + "Item2.Visible", false);
                 }
@@ -428,6 +423,9 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
                 cmd.set(prefix + "Item1.Visible", false);
                 cmd.set(prefix + "Item2.Visible", false);
             }
+
+            cmd.set(prefix + "Details.Text", L("gui.details_button", "count",
+                    String.valueOf(rd == null ? 0 : rd.getItems().size())));
 
             // Status text + style + dynamic background color based on state
             cmd.set(prefix + "Status.Text", statusText(status));
@@ -597,31 +595,11 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
         };
     }
 
-    private static String formatSingleItem(@Nonnull String itemEntry) {
-        String[] parts = itemEntry.split(":");
-        String rawName;
-        String count = "1";
-        if (parts.length >= 3) {
-            rawName = parts[1];
-            count = parts[2];
-        } else if (parts.length == 2) {
-            try {
-                Integer.parseInt(parts[1]);
-                rawName = parts[0];
-                count = parts[1];
-            } catch (NumberFormatException e) {
-                rawName = parts[1];
-            }
-        } else {
-            rawName = parts[0];
-        }
-        String name = capitalize(rawName.replace('_', ' '));
-        if (name.length() > 14) name = name.substring(0, 12) + "..";
-        if (!"1".equals(count)) name += " x" + count;
-        return name;
+    private String formatSingleItem(@Nonnull String itemEntry) {
+        return RewardItems.format(itemEntry, playerRef.getLanguage());
     }
 
-    private static String formatItemsShort(@Nonnull java.util.List<String> items) {
+    private String formatItemsShort(@Nonnull java.util.List<String> items) {
         if (items.isEmpty()) return "";
         int limit = Math.min(items.size(), 2);
         StringBuilder sb = new StringBuilder();
@@ -662,19 +640,7 @@ public final class RewardsCalendarGui extends InteractiveCustomUIPage<RewardsCal
      */
     @Nullable
     private static String extractItemNameForIcon(@Nonnull String itemEntry) {
-        if (itemEntry == null || itemEntry.isEmpty()) return null;
-        String[] parts = itemEntry.split(":");
-        if (parts.length >= 3) {
-            return parts[1]; // namespace:item_name:count → item_name
-        } else if (parts.length == 2) {
-            try {
-                Integer.parseInt(parts[1]);
-                return parts[0]; // item_name:count → item_name
-            } catch (NumberFormatException e) {
-                return parts[1]; // namespace:item_name → item_name
-            }
-        }
-        return parts[0]; // just item_name
+        return RewardItems.iconId(itemEntry);
     }
 
     private static String capitalize(String s) {

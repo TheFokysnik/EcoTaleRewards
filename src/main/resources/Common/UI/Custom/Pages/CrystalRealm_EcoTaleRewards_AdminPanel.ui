@@ -1,374 +1,543 @@
 $C = "../Common.ui";
 
+// =====================================================
+//  LABEL STYLES — Fantasy / Gold Theme
+// =====================================================
+
 @GoldTitle = LabelStyle(
   ...$C.@DefaultLabelStyle,
-  FontSize: 18,
-  TextColor: #ffaa00,
+  FontSize: 20,
+  TextColor: #f0c040,
   RenderBold: true,
   HorizontalAlignment: Center
+);
+
+@SectionTitle = LabelStyle(
+  ...$C.@DefaultLabelStyle,
+  FontSize: 15,
+  TextColor: #f0c040,
+  RenderBold: true
 );
 
 @White = LabelStyle(
   ...$C.@DefaultLabelStyle,
   FontSize: 13,
-  TextColor: #ffffff
+  TextColor: #e8edf2
 );
 
 @Gray = LabelStyle(
   ...$C.@DefaultLabelStyle,
   FontSize: 12,
-  TextColor: #aaaaaa
+  TextColor: #8a95a5
 );
 
 @Value = LabelStyle(
   ...$C.@DefaultLabelStyle,
-  FontSize: 13,
-  TextColor: #55ff55,
+  FontSize: 14,
+  TextColor: #55ff88,
   RenderBold: true
 );
 
-@SectionLabel = LabelStyle(
+@FieldLabel = LabelStyle(
   ...$C.@DefaultLabelStyle,
-  FontSize: 14,
-  TextColor: #ffaa00,
+  FontSize: 12,
+  TextColor: #a0b0c4
+);
+
+@FieldValue = LabelStyle(
+  ...$C.@DefaultLabelStyle,
+  FontSize: 13,
+  TextColor: #ffffff,
   RenderBold: true
+);
+
+@FieldValueCenter = LabelStyle(
+  ...$C.@DefaultLabelStyle,
+  FontSize: 13,
+  TextColor: #ffffff,
+  RenderBold: true,
+  HorizontalAlignment: Center
+);
+
+@DayNumTitle = LabelStyle(
+  ...$C.@DefaultLabelStyle,
+  FontSize: 16,
+  TextColor: #f0c040,
+  RenderBold: true,
+  HorizontalAlignment: Center
 );
 
 @Error = LabelStyle(
   ...$C.@DefaultLabelStyle,
   FontSize: 13,
-  TextColor: #ff4444,
-  RenderBold: true
+  TextColor: #ff5555,
+  RenderBold: true,
+  HorizontalAlignment: Center
 );
 
 @Success = LabelStyle(
   ...$C.@DefaultLabelStyle,
   FontSize: 13,
-  TextColor: #55ff55,
-  RenderBold: true
+  TextColor: #55ff88,
+  RenderBold: true,
+  HorizontalAlignment: Center
 );
+
+// =====================================================
+//  BUTTON STYLES
+// =====================================================
+
+@TabLbl = LabelStyle(
+  FontSize: 14, RenderBold: true, TextColor: #c0a870,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@TabBtnStyle = TextButtonStyle(
+  Default: (Background: #12182a, LabelStyle: @TabLbl),
+  Hovered: (Background: #1a2240, LabelStyle: (...@TabLbl, TextColor: #f0c040)),
+  Pressed: (Background: #0e1420, LabelStyle: @TabLbl),
+  Disabled: (Background: #101520, LabelStyle: (...@TabLbl, TextColor: #555555)),
+  Sounds: $C.@ButtonSounds
+);
+
+@SmLbl = LabelStyle(
+  FontSize: 13, RenderBold: true, TextColor: #e0e8f0,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@SmBtnStyle = TextButtonStyle(
+  Default: (Background: #1a2a3a, LabelStyle: @SmLbl),
+  Hovered: (Background: #253a4a, LabelStyle: @SmLbl),
+  Pressed: (Background: #15202e, LabelStyle: @SmLbl),
+  Disabled: (Background: #151e2a, LabelStyle: (...@SmLbl, TextColor: #445566)),
+  Sounds: $C.@ButtonSounds
+);
+
+@NavLbl = LabelStyle(
+  FontSize: 14, RenderBold: true, TextColor: #f0c040,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@NavBtnStyle = TextButtonStyle(
+  Default: (Background: #2a2010, LabelStyle: @NavLbl),
+  Hovered: (Background: #3a3018, LabelStyle: @NavLbl),
+  Pressed: (Background: #22180c, LabelStyle: @NavLbl),
+  Disabled: (Background: #1a1810, LabelStyle: (...@NavLbl, TextColor: #665544)),
+  Sounds: $C.@ButtonSounds
+);
+
+@ToggleLbl = LabelStyle(
+  FontSize: 11, RenderBold: true, TextColor: #c0d0e0,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@ToggleBtnStyle = TextButtonStyle(
+  Default: (Background: #1a2535, LabelStyle: @ToggleLbl),
+  Hovered: (Background: #253545, LabelStyle: @ToggleLbl),
+  Pressed: (Background: #151e2a, LabelStyle: @ToggleLbl),
+  Disabled: (Background: #151e2a, LabelStyle: (...@ToggleLbl, TextColor: #445566)),
+  Sounds: $C.@ButtonSounds
+);
+
+@ActLbl = LabelStyle(
+  FontSize: 12, RenderBold: true, TextColor: #eeffee,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@SaveBtnStyle = TextButtonStyle(
+  Default: (Background: #2a7a4a, LabelStyle: @ActLbl),
+  Hovered: (Background: #35a060, LabelStyle: @ActLbl),
+  Pressed: (Background: #226640, LabelStyle: @ActLbl),
+  Disabled: (Background: #2a3545, LabelStyle: (...@ActLbl, TextColor: #667788)),
+  Sounds: $C.@ButtonSounds
+);
+
+@ReloadLbl = LabelStyle(
+  FontSize: 12, RenderBold: true, TextColor: #fff5dd,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@ReloadBtnStyle = TextButtonStyle(
+  Default: (Background: #8a6520, LabelStyle: @ReloadLbl),
+  Hovered: (Background: #aa7d28, LabelStyle: @ReloadLbl),
+  Pressed: (Background: #705218, LabelStyle: @ReloadLbl),
+  Disabled: (Background: #3a3520, LabelStyle: (...@ReloadLbl, TextColor: #998866)),
+  Sounds: $C.@ButtonSounds
+);
+
+@DangerLbl = LabelStyle(
+  FontSize: 12, RenderBold: true, TextColor: #ff8888,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@DangerBtnStyle = TextButtonStyle(
+  Default: (Background: #3a1a1a, LabelStyle: @DangerLbl),
+  Hovered: (Background: #4a2525, LabelStyle: @DangerLbl),
+  Pressed: (Background: #2a1010, LabelStyle: @DangerLbl),
+  Disabled: (Background: #1a1215, LabelStyle: (...@DangerLbl, TextColor: #664444)),
+  Sounds: $C.@ButtonSounds
+);
+
+@AddLbl = LabelStyle(
+  FontSize: 13, RenderBold: true, TextColor: #66ff88,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@AddBtnStyle = TextButtonStyle(
+  Default: (Background: #1a3a1a, LabelStyle: @AddLbl),
+  Hovered: (Background: #254a25, LabelStyle: @AddLbl),
+  Pressed: (Background: #102a10, LabelStyle: @AddLbl),
+  Disabled: (Background: #121a15, LabelStyle: (...@AddLbl, TextColor: #446644)),
+  Sounds: $C.@ButtonSounds
+);
+
+@RemoveLbl = LabelStyle(
+  FontSize: 13, RenderBold: true, TextColor: #ff6666,
+  HorizontalAlignment: Center, VerticalAlignment: Center
+);
+@RemoveBtnStyle = TextButtonStyle(
+  Default: (Background: #3a1a1a, LabelStyle: @RemoveLbl),
+  Hovered: (Background: #4a2525, LabelStyle: @RemoveLbl),
+  Pressed: (Background: #2a1010, LabelStyle: @RemoveLbl),
+  Disabled: (Background: #1a1215, LabelStyle: (...@RemoveLbl, TextColor: #664444)),
+  Sounds: $C.@ButtonSounds
+);
+
+// =====================================================
+//  MAIN LAYOUT
+// =====================================================
 
 $C.@PageOverlay {
   LayoutMode: Middle;
 
   $C.@DecoratedContainer {
-    Anchor: (Width: 940, Height: 660);
+    Anchor: (Width: 880, Height: 640);
 
     #Title {
+      Background: (Color: #0a1020(0.9));
       Label #TitleLabel { Style: @GoldTitle; Text: "Rewards Admin"; }
     }
 
     #Content {
       LayoutMode: Top;
-      Padding: (Full: 8);
+      Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+      Background: (Color: #080e1a);
 
-      // ── Banners ────────────────────────────────────────────
-      Group #ErrorBanner { Anchor: (Height: 22); Visible: false;
+      // ── Banners ────────────────────────────────────────
+      Group #ErrorBanner {
+        Anchor: (Height: 28); Visible: false;
+        Background: (Color: #3a1515(0.9));
+        Padding: (Left: 12, Right: 12, Top: 4, Bottom: 4);
         Label #ErrorText { Style: @Error; Text: ""; }
       }
-      Group #SuccessBanner { Anchor: (Height: 22); Visible: false;
+      Group #SuccessBanner {
+        Anchor: (Height: 28); Visible: false;
+        Background: (Color: #153a1a(0.9));
+        Padding: (Left: 12, Right: 12, Top: 4, Bottom: 4);
         Label #SuccessText { Style: @Success; Text: ""; }
       }
 
-      Group {
-        LayoutMode: TopScrolling;
+      Group { Anchor: (Height: 4); }
+
+      // ═══════════════════════════════════════════════════
+      //  TAB BAR
+      // ═══════════════════════════════════════════════════
+      Group #TabBar {
+        Anchor: (Height: 38);
+        LayoutMode: Left;
+        Padding: (Left: 2, Right: 2);
+        TextButton #TabGeneral  { Anchor: (Width: 270, Height: 34); Style: @TabBtnStyle; Text: "General"; }
+        Group { Anchor: (Width: 4); }
+        TextButton #TabCalendar { Anchor: (Width: 270, Height: 34); Style: @TabBtnStyle; Text: "Calendar"; }
+        Group { Anchor: (Width: 4); }
+        TextButton #TabStats    { Anchor: (Width: 270, Height: 34); Style: @TabBtnStyle; Text: "Stats"; }
+      }
+
+      // Tab active indicators (gold underline)
+      Group #TabActiveBar {
+        Anchor: (Height: 3);
+        LayoutMode: Left;
+        Padding: (Left: 2, Right: 2);
+        Group #TabGenInd { Anchor: (Width: 270, Height: 3); Background: (Color: #f0c040); }
+        Group { Anchor: (Width: 4, Height: 3); }
+        Group #TabCalInd { Anchor: (Width: 270, Height: 3); Background: (Color: #1a2535); }
+        Group { Anchor: (Width: 4, Height: 3); }
+        Group #TabStaInd { Anchor: (Width: 270, Height: 3); Background: (Color: #1a2535); }
+      }
+
+      Group { Anchor: (Height: 8); }
+
+      // ═══════════════════════════════════════════════════
+      //  PANEL: General
+      // ═══════════════════════════════════════════════════
+      Group #PanelGeneral {
         FlexWeight: 1;
+        LayoutMode: TopScrolling;
         ScrollbarStyle: $C.@DefaultScrollbarStyle;
 
-        // ── Section: General ─────────────────────────────────
-        Label #SecGeneral { Style: @SectionLabel; Anchor: (Height: 22); Text: "General"; }
+        // -- General Settings --
+        Label #SecGeneral { Style: @SectionTitle; Anchor: (Height: 22); Text: "General"; }
+        Group { Anchor: (Height: 4); }
 
-        // S1: Debug Mode (toggle)
-        Group #S1 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S1Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S1Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S1Toggle { Anchor: (Width: 180, Height: 24); Text: ""; }
+        Group #GeneralCard {
+          Anchor: (Height: 152);
+          LayoutMode: Top;
+          Background: (Color: #111a2e(0.85));
+          Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+
+          Group #S1 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S1Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            Label #S1Value { Style: @FieldValue; Anchor: (Width: 70); Text: ""; }
+            TextButton #S1Toggle { Anchor: (Width: 80, Height: 22); Style: @ToggleBtnStyle; Text: ""; }
+          }
+          Group #S2 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S2Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            Label #S2Value { Style: @FieldValue; Anchor: (Width: 70); Text: ""; }
+            TextButton #S2Toggle { Anchor: (Width: 80, Height: 22); Style: @ToggleBtnStyle; Text: ""; }
+          }
+          Group #S3 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S3Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            Label #S3Value { Style: @FieldValue; Anchor: (Width: 70); Text: ""; }
+            TextButton #S3Toggle { Anchor: (Width: 80, Height: 22); Style: @ToggleBtnStyle; Text: ""; }
+          }
+          Group #S9 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S9Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            Label #S9Value { Style: @FieldValue; Anchor: (Width: 70); Text: ""; }
+            TextButton #S9Toggle { Anchor: (Width: 80, Height: 22); Style: @ToggleBtnStyle; Text: ""; }
+          }
+          Group #S4 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S4Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            TextButton #S4Down { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "-"; }
+            Label #S4Value { Style: @FieldValueCenter; Anchor: (Width: 70); Text: ""; }
+            TextButton #S4Up { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "+"; }
+          }
         }
 
-        // S2: Language (toggle en/ru)
-        Group #S2 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S2Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S2Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S2Toggle { Anchor: (Width: 180, Height: 24); Text: ""; }
-        }
-
-        // S3: Calendar Mode (toggle strict/soft)
-        Group #S3 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S3Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S3Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S3Toggle { Anchor: (Width: 180, Height: 24); Text: ""; }
-        }
-
-        // S4: Auto-Save Interval (increment)
-        Group #S4 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S4Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S4Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S4Down { Anchor: (Width: 30, Height: 24); Text: "-"; }
-          Group { Anchor: (Width: 4); }
-          $C.@SecondaryTextButton #S4Up { Anchor: (Width: 30, Height: 24); Text: "+"; }
-        }
-
-        // ── Section: Anti-Abuse ──────────────────────────────
-        Group { Anchor: (Height: 6); }
-        Label #SecAntiAbuse { Style: @SectionLabel; Anchor: (Height: 22); Text: "Anti-Abuse"; }
-
-        // S5: Min Online Minutes (increment)
-        Group #S5 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S5Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S5Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S5Down { Anchor: (Width: 30, Height: 24); Text: "-"; }
-          Group { Anchor: (Width: 4); }
-          $C.@SecondaryTextButton #S5Up { Anchor: (Width: 30, Height: 24); Text: "+"; }
-        }
-
-        // S6: Relog Cooldown Minutes (increment)
-        Group #S6 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S6Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S6Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S6Down { Anchor: (Width: 30, Height: 24); Text: "-"; }
-          Group { Anchor: (Width: 4); }
-          $C.@SecondaryTextButton #S6Up { Anchor: (Width: 30, Height: 24); Text: "+"; }
-        }
-
-        // S7: Max Claims Per Day (increment)
-        Group #S7 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S7Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S7Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S7Down { Anchor: (Width: 30, Height: 24); Text: "-"; }
-          Group { Anchor: (Width: 4); }
-          $C.@SecondaryTextButton #S7Up { Anchor: (Width: 30, Height: 24); Text: "+"; }
-        }
-
-        // ── Section: Streak ──────────────────────────────────
-        Group { Anchor: (Height: 6); }
-        Label #SecStreak { Style: @SectionLabel; Anchor: (Height: 22); Text: "Streak"; }
-
-        // S8: Grace Days (increment)
-        Group #S8 { LayoutMode: Left; Anchor: (Height: 28); Padding: (Left: 4, Right: 4);
-          Label #S8Label { Style: @White; Anchor: (Width: 240); Text: ""; }
-          Label #S8Value { Style: @Value; Anchor: (Width: 80); Text: ""; }
-          $C.@SecondaryTextButton #S8Down { Anchor: (Width: 30, Height: 24); Text: "-"; }
-          Group { Anchor: (Width: 4); }
-          $C.@SecondaryTextButton #S8Up { Anchor: (Width: 30, Height: 24); Text: "+"; }
-        }
-
-        // ── Section: Actions ─────────────────────────────────
-        Group { Anchor: (Height: 8); }
-        Label #SecActions { Style: @SectionLabel; Anchor: (Height: 22); Text: "Actions"; }
-
-        Group {
-          LayoutMode: Left;
-          Anchor: (Height: 34);
-          Padding: (Left: 4);
-
-          $C.@SecondaryTextButton #AB1 { Anchor: (Width: 270, Height: 28); Text: ""; }
-          Group { Anchor: (Width: 6); }
-          $C.@SecondaryTextButton #AB2 { Anchor: (Width: 270, Height: 28); Text: ""; }
-          Group { Anchor: (Width: 6); }
-          $C.@SecondaryTextButton #AB3 { Anchor: (Width: 270, Height: 28); Text: ""; }
-        }
-
-        // ── Stats ────────────────────────────────────────────
-        Group { Anchor: (Height: 6); }
-        Label #SecStats { Style: @SectionLabel; Anchor: (Height: 22); Text: "Stats"; }
-        Group { LayoutMode: Left; Anchor: (Height: 20); Padding: (Left: 4);
-          Label #StatPlayersLabel { Style: @Gray; Anchor: (Width: 240); Text: ""; }
-          Label #StatPlayersValue { Style: @Value; Text: ""; }
-        }
-        Group { LayoutMode: Left; Anchor: (Height: 20); Padding: (Left: 4);
-          Label #StatTotalClaimsLabel { Style: @Gray; Anchor: (Width: 240); Text: ""; }
-          Label #StatTotalClaimsValue { Style: @Value; Text: ""; }
-        }
-        Group { LayoutMode: Left; Anchor: (Height: 20); Padding: (Left: 4);
-          Label #StatVersionLabel { Style: @Gray; Anchor: (Width: 240); Text: ""; }
-          Label #StatVersionValue { Style: @Value; Text: ""; }
-        }
-
-        // ── Section: Calendar Editor ─────────────────────────
         Group { Anchor: (Height: 10); }
-        Label #SecCalEditor { Style: @SectionLabel; Anchor: (Height: 22); Text: "Calendar Editor"; }
 
-        // Day selector row: [<] Day N [>]
-        Group #DaySelector { LayoutMode: Left; Anchor: (Height: 30); Padding: (Left: 4, Right: 4);
-          $C.@SecondaryTextButton #DayPrev { Anchor: (Width: 40, Height: 26); Text: "<"; }
-          Group { Anchor: (Width: 6); }
-          Label #DayNumLabel { Style: @GoldTitle; Anchor: (Width: 120); Text: "Day 1"; }
-          Group { Anchor: (Width: 6); }
-          $C.@SecondaryTextButton #DayNext { Anchor: (Width: 40, Height: 26); Text: ">"; }
-          Group { Anchor: (Width: 20); }
-          Label #DayDescLabel { Style: @Gray; FlexWeight: 1; Text: ""; }
-        }
-
-        // Coins row (TextField)
-        Group #EdCoins { LayoutMode: Left; Anchor: (Height: 32); Padding: (Left: 4, Right: 4);
-          Label #EdCoinsLabel { Style: @White; Anchor: (Width: 140); Text: "Coins:"; }
-          $C.@TextField #EdCoinsInput { Anchor: (Width: 160, Height: 28); PlaceholderText: "0"; }
-        }
-
-        // XP row (TextField)
-        Group #EdXP { LayoutMode: Left; Anchor: (Height: 32); Padding: (Left: 4, Right: 4);
-          Label #EdXPLabel { Style: @White; Anchor: (Width: 140); Text: "XP:"; }
-          $C.@TextField #EdXPInput { Anchor: (Width: 160, Height: 28); PlaceholderText: "0"; }
-        }
-
-        // Description row (TextField)
-        Group #EdDesc { LayoutMode: Left; Anchor: (Height: 32); Padding: (Left: 4, Right: 4);
-          Label #EdDescLabel { Style: @White; Anchor: (Width: 140); Text: "Description:"; }
-          $C.@TextField #EdDescInput { Anchor: (Width: 600, Height: 28); PlaceholderText: "Optional description for this day"; }
-        }
-
-        // Commands row (TextField)
-        Group #EdCommands { LayoutMode: Left; Anchor: (Height: 32); Padding: (Left: 4, Right: 4);
-          Label #EdCommandsLabel { Style: @White; Anchor: (Width: 140); Text: "Commands:"; }
-          $C.@TextField #EdCommandsInput { Anchor: (Width: 600, Height: 28); PlaceholderText: "cmd1; cmd2; cmd3"; }
-        }
-
-        // Items row (with icons and remove button)
-        Group #EdItems { LayoutMode: Left; Anchor: (Height: 32); Padding: (Left: 4, Right: 4);
-          Label #EdItemsLabel { Style: @White; Anchor: (Width: 100); Text: "Items:"; }
-          ItemIcon #EdIcon0 { Anchor: (Width: 26, Height: 26); Visible: false; }
-          ItemIcon #EdIcon1 { Anchor: (Width: 26, Height: 26); Visible: false; }
-          ItemIcon #EdIcon2 { Anchor: (Width: 26, Height: 26); Visible: false; }
-          ItemIcon #EdIcon3 { Anchor: (Width: 26, Height: 26); Visible: false; }
-          Group { Anchor: (Width: 4); }
-          Label #EdItemsValue { Style: @Value; FlexWeight: 1; Text: "—"; }
-          Group { Anchor: (Width: 6); }
-          $C.@SecondaryTextButton #ItemRemoveLast { Anchor: (Width: 180, Height: 24); Text: ""; }
-        }
-
-        // Item picker label
+        // -- Anti-Abuse --
+        Label #SecAntiAbuse { Style: @SectionTitle; Anchor: (Height: 22); Text: "Anti-Abuse"; }
         Group { Anchor: (Height: 4); }
-        Group { LayoutMode: Left; Anchor: (Height: 22); Padding: (Left: 4, Right: 4);
-          Button #PickerPrev { Anchor: (Width: 50, Height: 20); Background: (Color: #111a3b); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            Label { Style: (FontSize: 12, TextColor: #bfcdd5, HorizontalAlignment: Center, VerticalAlignment: Center); Text: "<"; }
-          }
-          Group { FlexWeight: 1; }
-          Label #EdPickerLabel { Style: @Gray; Anchor: (Height: 18); Text: ""; }
-          Group { FlexWeight: 1; }
-          Label #PickerPageLabel { Style: (FontSize: 11, TextColor: #8899aa, HorizontalAlignment: Center); Anchor: (Width: 60, Height: 18); Text: ""; }
-          Group { FlexWeight: 1; }
-          Button #PickerNext { Anchor: (Width: 50, Height: 20); Background: (Color: #111a3b); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            Label { Style: (FontSize: 12, TextColor: #bfcdd5, HorizontalAlignment: Center, VerticalAlignment: Center); Text: ">"; }
-          }
-        }
-        Group { Anchor: (Height: 2); }
 
-        // Item picker grid row 0 (IP0-IP5)
-        Group { LayoutMode: Left; Anchor: (Height: 40); Padding: (Left: 4, Right: 4);
-          Button #IP0 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP0Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP0Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
+        Group #AntiAbuseCard {
+          Anchor: (Height: 100);
+          LayoutMode: Top;
+          Background: (Color: #111a2e(0.85));
+          Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+
+          Group #S5 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S5Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            TextButton #S5Down { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "-"; }
+            Label #S5Value { Style: @FieldValueCenter; Anchor: (Width: 70); Text: ""; }
+            TextButton #S5Up { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "+"; }
           }
-          Button #IP1 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP1Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP1Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
+          Group #S6 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S6Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            TextButton #S6Down { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "-"; }
+            Label #S6Value { Style: @FieldValueCenter; Anchor: (Width: 70); Text: ""; }
+            TextButton #S6Up { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "+"; }
           }
-          Button #IP2 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP2Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP2Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP3 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP3Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP3Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP4 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP4Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP4Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP5 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP5Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP5Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
+          Group #S7 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S7Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            TextButton #S7Down { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "-"; }
+            Label #S7Value { Style: @FieldValueCenter; Anchor: (Width: 70); Text: ""; }
+            TextButton #S7Up { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "+"; }
           }
         }
 
-        // Item picker grid row 1 (IP6-IP11)
-        Group { LayoutMode: Left; Anchor: (Height: 40); Padding: (Left: 4, Right: 4);
-          Button #IP6 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP6Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP6Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP7 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP7Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP7Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP8 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP8Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP8Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP9 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP9Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP9Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP10 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP10Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP10Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP11 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP11Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP11Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-        }
+        Group { Anchor: (Height: 10); }
 
-        // Item picker grid row 2 (IP12-IP17)
-        Group { LayoutMode: Left; Anchor: (Height: 40); Padding: (Left: 4, Right: 4);
-          Button #IP12 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP12Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP12Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP13 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP13Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP13Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP14 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP14Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP14Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP15 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP15Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP15Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP16 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP16Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP16Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP17 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP17Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP17Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-        }
-
-        // Item picker grid row 3 (IP18-IP23)
-        Group { LayoutMode: Left; Anchor: (Height: 40); Padding: (Left: 4, Right: 4);
-          Button #IP18 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP18Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP18Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP19 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP19Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP19Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP20 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP20Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP20Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP21 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP21Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP21Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP22 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP22Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP22Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-          Button #IP23 { Anchor: (Width: 136, Height: 36, Right: 4); Background: (Color: #111a3b); LayoutMode: Left; Padding: (Left: 4, Right: 4); Style: (Hovered: (Background: (Color: #1c2444)), Pressed: (Background: (Color: #273548)));
-            ItemIcon #IP23Icon { Anchor: (Width: 28, Height: 28); }
-            Label #IP23Name { Style: (FontSize: 10, TextColor: #bfcdd5, VerticalAlignment: Center); Padding: (Left: 2); FlexWeight: 1; }
-          }
-        }
-
-        // Save day button
+        // -- Streak --
+        Label #SecStreak { Style: @SectionTitle; Anchor: (Height: 22); Text: "Streak"; }
         Group { Anchor: (Height: 4); }
-        Group #EdSave { LayoutMode: Left; Anchor: (Height: 30); Padding: (Left: 4, Right: 4);
-          $C.@SecondaryTextButton #SaveDay { Anchor: (Width: 260, Height: 26); Text: ""; }
+
+        Group #StreakCard {
+          Anchor: (Height: 46);
+          LayoutMode: Top;
+          Background: (Color: #111a2e(0.85));
+          Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+
+          Group #S8 { Anchor: (Height: 26); LayoutMode: Left;
+            Label #S8Label { Style: @FieldLabel; Anchor: (Width: 200); Text: ""; }
+            TextButton #S8Down { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "-"; }
+            Label #S8Value { Style: @FieldValueCenter; Anchor: (Width: 70); Text: ""; }
+            TextButton #S8Up { Anchor: (Width: 30, Height: 22); Style: @SmBtnStyle; Text: "+"; }
+          }
+        }
+
+        Group { Anchor: (Height: 14); }
+
+        // -- Actions --
+        Label #SecActions { Style: @SectionTitle; Anchor: (Height: 22); Text: "Actions"; }
+        Group { Anchor: (Height: 4); }
+
+        Group #ActionRow {
+          Anchor: (Height: 38);
+          LayoutMode: Left;
+          Padding: (Left: 8, Right: 8);
+          TextButton #AB1 { Anchor: (Width: 200, Height: 32); Style: @ReloadBtnStyle; Text: "Reload"; }
+          Group { Anchor: (Width: 8); }
+          TextButton #AB2 { Anchor: (Width: 200, Height: 32); Style: @SaveBtnStyle; Text: "Save"; }
+          Group { Anchor: (Width: 8); }
+          TextButton #AB3 { Anchor: (Width: 200, Height: 32); Style: @DangerBtnStyle; Text: "Reset Calendar"; }
+        }
+        Group #CalendarResetCard {
+          Anchor: (Height: 125); LayoutMode: Top; Padding: (Full: 8);
+          Group { Anchor: (Height: 32); LayoutMode: Left;
+            Label #ResetTargetLabel { Anchor: (Width: 200); Style: @FieldLabel; Text: "Player / UUID:"; }
+            $C.@TextField #ResetTargetInput { Anchor: (Width: 470, Height: 28); PlaceholderText: "Online name or player UUID"; }
+          }
+          Label #ResetHint { Anchor: (Height: 28); Style: @Gray; Text: ""; }
+          Group #ResetConfirmRow { Anchor: (Height: 34); LayoutMode: Left; Visible: false;
+            Label #ResetConfirmLabel { Anchor: (Width: 400); Style: @FieldLabel; Text: ""; }
+            TextButton #ResetConfirm { Anchor: (Width: 160, Height: 28); Style: @DangerBtnStyle; Text: "Confirm"; }
+            Group { Anchor: (Width: 8); }
+            TextButton #ResetCancel { Anchor: (Width: 120, Height: 28); Style: @ReloadBtnStyle; Text: "Cancel"; }
+          }
+        }
+      }
+
+      // ═══════════════════════════════════════════════════
+      //  PANEL: Calendar Editor
+      // ═══════════════════════════════════════════════════
+      Group #PanelCalendar {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Visible: false;
+
+        Label #SecCalEditor { Style: @SectionTitle; Anchor: (Height: 20); Text: "Calendar Editor"; }
+        Group #DaySelectorCard {
+          Anchor: (Height: 36); LayoutMode: Left;
+          TextButton #DayPrev { Anchor: (Width: 36, Height: 28); Style: @NavBtnStyle; Text: "<"; }
+          Label #DayNumLabel { Style: @DayNumTitle; Anchor: (Width: 120); Text: "Day 1"; }
+          TextButton #DayNext { Anchor: (Width: 36, Height: 28); Style: @NavBtnStyle; Text: ">"; }
+          Group { Anchor: (Width: 16); }
+          $C.@DropdownBox #DayDD { Anchor: (Width: 150, Height: $C.@DropdownBoxHeight); }
+          Group { Anchor: (Width: 16); }
+          Label #DraftStatus { Style: @Gray; FlexWeight: 1; Text: ""; }
+        }
+
+        Group #EditorFieldsCard {
+          Anchor: (Height: 108);
+          LayoutMode: Top;
+          Background: (Color: #111a2e(0.85));
+          Padding: (Full: 6);
+          Group { Anchor: (Height: 32); LayoutMode: Left;
+            Label #EdCoinsLabel { Style: @FieldLabel; Anchor: (Width: 110); Text: "Coins:"; }
+            $C.@TextField #EdCoinsInput { Anchor: (Width: 180, Height: 28); PlaceholderText: "0"; }
+            Group { Anchor: (Width: 20); }
+            Label #EdXPLabel { Style: @FieldLabel; Anchor: (Width: 60); Text: "XP:"; }
+            $C.@TextField #EdXPInput { Anchor: (Width: 180, Height: 28); PlaceholderText: "0"; }
+          }
+          Group #EdDesc { Anchor: (Height: 32); LayoutMode: Left;
+            Label #EdDescLabel { Style: @FieldLabel; Anchor: (Width: 110); Text: "Description:"; }
+            $C.@TextField #EdDescInput { FlexWeight: 1; Anchor: (Height: 28); PlaceholderText: "Optional description"; }
+          }
+          Group #EdCommands { Anchor: (Height: 32); LayoutMode: Left;
+            Label #EdCommandsLabel { Style: @FieldLabel; Anchor: (Width: 110); Text: "Commands:"; }
+            $C.@TextField #EdCommandsInput { FlexWeight: 1; Anchor: (Height: 28); PlaceholderText: "cmd1; cmd2; cmd3"; }
+          }
+        }
+        Group { Anchor: (Height: 8); }
+        // Fixed rows keep updates small and selectors stable; every reward remains reachable via paging.
+        Group #EditorItemsBody { Anchor: (Height: 228); LayoutMode: Left;
+          Group #ItemsCard { FlexWeight: 1; LayoutMode: Top; Background: #111a2e; Padding: (Full: 8);
+            Label #EdItemsLabel { Style: @SectionTitle; Anchor: (Height: 24); Text: "Items"; }
+            Label #EdItemsEmpty { Style: @Gray; Anchor: (Height: 32); Visible: false; Text: "No items"; }
+            Group #EdItem1 { Anchor: (Height: 38); LayoutMode: Left; Visible: false;
+              ItemIcon #EdItem1Icon { Anchor: (Width: 32, Height: 32); }
+              Group { Anchor: (Width: 6); }
+              Label #EdItem1Name { Style: @White; FlexWeight: 1; Text: ""; }
+              Label #EdItem1Qty { Style: @Value; Anchor: (Width: 54); Text: ""; }
+              TextButton #EdItem1Remove { Style: @RemoveBtnStyle; Anchor: (Width: 28, Height: 28); Text: "x"; }
+            }
+            Group #EdItem2 { Anchor: (Height: 38); LayoutMode: Left; Visible: false;
+              ItemIcon #EdItem2Icon { Anchor: (Width: 32, Height: 32); }
+              Group { Anchor: (Width: 6); }
+              Label #EdItem2Name { Style: @White; FlexWeight: 1; Text: ""; }
+              Label #EdItem2Qty { Style: @Value; Anchor: (Width: 54); Text: ""; }
+              TextButton #EdItem2Remove { Style: @RemoveBtnStyle; Anchor: (Width: 28, Height: 28); Text: "x"; }
+            }
+            Group #EdItem3 { Anchor: (Height: 38); LayoutMode: Left; Visible: false;
+              ItemIcon #EdItem3Icon { Anchor: (Width: 32, Height: 32); }
+              Group { Anchor: (Width: 6); }
+              Label #EdItem3Name { Style: @White; FlexWeight: 1; Text: ""; }
+              Label #EdItem3Qty { Style: @Value; Anchor: (Width: 54); Text: ""; }
+              TextButton #EdItem3Remove { Style: @RemoveBtnStyle; Anchor: (Width: 28, Height: 28); Text: "x"; }
+            }
+            Group #EdItem4 { Anchor: (Height: 38); LayoutMode: Left; Visible: false;
+              ItemIcon #EdItem4Icon { Anchor: (Width: 32, Height: 32); }
+              Group { Anchor: (Width: 6); }
+              Label #EdItem4Name { Style: @White; FlexWeight: 1; Text: ""; }
+              Label #EdItem4Qty { Style: @Value; Anchor: (Width: 54); Text: ""; }
+              TextButton #EdItem4Remove { Style: @RemoveBtnStyle; Anchor: (Width: 28, Height: 28); Text: "x"; }
+            }
+            Group { FlexWeight: 1; }
+            Group { Anchor: (Height: 28); LayoutMode: Left;
+              TextButton #RewardPagePrev { Style: @NavBtnStyle; Anchor: (Width: 30, Height: 26); Text: "<"; }
+              Label #RewardPageLabel { Style: @FieldValueCenter; FlexWeight: 1; Text: "1 / 1"; }
+              TextButton #RewardPageNext { Style: @NavBtnStyle; Anchor: (Width: 30, Height: 26); Text: ">"; }
+            }
+          }
+          Group { Anchor: (Width: 10); }
+          Group #ItemPickerCard { FlexWeight: 1; LayoutMode: Top; Background: #111a2e; Padding: (Full: 8);
+            Label #EdPickerLabel { Style: @SectionTitle; Anchor: (Height: 24); Text: "Find an item"; }
+            Group { Anchor: (Height: 34); LayoutMode: Left;
+              $C.@TextField #ItemSearchInput { FlexWeight: 1; Anchor: (Height: 28); PlaceholderText: "Name or item ID"; }
+              Group { Anchor: (Width: 6); }
+              TextButton #ItemSearchBtn { Style: @SmBtnStyle; Anchor: (Width: 68, Height: 28); Text: "Search"; }
+            }
+            $C.@DropdownBox #ItemDD { Anchor: (Height: $C.@DropdownBoxHeight); }
+            Group { Anchor: (Height: 30); LayoutMode: Left;
+              TextButton #ItemPagePrev { Style: @NavBtnStyle; Anchor: (Width: 30, Height: 26); Text: "<"; }
+              Label #ItemPageLabel { Style: @FieldValueCenter; FlexWeight: 1; Text: ""; }
+              TextButton #ItemPageNext { Style: @NavBtnStyle; Anchor: (Width: 30, Height: 26); Text: ">"; }
+            }
+            Group { Anchor: (Height: 58); LayoutMode: Left;
+              ItemIcon #SelectedItemIcon { Anchor: (Width: 40, Height: 40); }
+              Group { Anchor: (Width: 6); }
+              Group { FlexWeight: 1; LayoutMode: Top;
+                Label #SelectedItemName { Style: @White; Anchor: (Height: 28); Text: ""; }
+                Label #SelectedItemId { Style: @Gray; Anchor: (Height: 24); Text: ""; }
+              }
+            }
+            Group { Anchor: (Height: 30); LayoutMode: Left;
+              Label { Style: @FieldLabel; Anchor: (Width: 20); Text: "x"; }
+              $C.@TextField #ItemQtyInput { Anchor: (Width: 65, Height: 28); PlaceholderText: "1"; }
+              Group { Anchor: (Width: 8); }
+              TextButton #ItemAddBtn { FlexWeight: 1; Anchor: (Height: 28); Style: @AddBtnStyle; Text: "Add Item"; }
+            }
+          }
+        }
+        Group { Anchor: (Height: 8); }
+        Group #EdSave { Anchor: (Height: 34); LayoutMode: Left;
+          TextButton #SaveDay { Anchor: (Width: 220, Height: 30); Style: @SaveBtnStyle; Text: "Save Day"; }
+          Group { Anchor: (Width: 12); }
+          Label #EditorHint { Style: @Gray; FlexWeight: 1; Text: ""; }
+        }
+      }
+
+      // ═══════════════════════════════════════════════════
+      //  PANEL: Stats
+      // ═══════════════════════════════════════════════════
+      Group #PanelStats {
+        FlexWeight: 1;
+        LayoutMode: Top;
+        Visible: false;
+
+        Label #SecStats { Style: @SectionTitle; Anchor: (Height: 22); Text: "Plugin Stats"; }
+        Group { Anchor: (Height: 4); }
+
+        Group #StatsCard {
+          Anchor: (Height: 88);
+          LayoutMode: Top;
+          Background: (Color: #111a2e(0.85));
+          Padding: (Left: 16, Right: 16, Top: 10, Bottom: 10);
+
+          Group { Anchor: (Height: 22); LayoutMode: Left;
+            Label #StatVersionLabel { Style: @FieldLabel; Anchor: (Width: 200); Text: "Version:"; }
+            Label #StatVersionValue { Style: @FieldValue; FlexWeight: 1; Text: ""; }
+          }
+          Group { Anchor: (Height: 22); LayoutMode: Left;
+            Label #StatPlayersLabel { Style: @FieldLabel; Anchor: (Width: 200); Text: "Players:"; }
+            Label #StatPlayersValue { Style: @FieldValue; FlexWeight: 1; Text: ""; }
+          }
+          Group { Anchor: (Height: 22); LayoutMode: Left;
+            Label #StatTotalClaimsLabel { Style: @FieldLabel; Anchor: (Width: 200); Text: "Total Claims:"; }
+            Label #StatTotalClaimsValue { Style: @FieldValue; FlexWeight: 1; Text: ""; }
+          }
         }
       }
     }

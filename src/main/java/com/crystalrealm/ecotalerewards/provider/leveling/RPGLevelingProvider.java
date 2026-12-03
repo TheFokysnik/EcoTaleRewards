@@ -60,8 +60,8 @@ public class RPGLevelingProvider implements LevelProvider {
     public boolean grantXP(UUID playerUuid, double amount, String reason) {
         if (!isAvailable() || addXPMethod == null) return false;
         try {
-            addXPMethod.invoke(api, playerUuid, amount);
-            return true;
+            Object result = addXPMethod.invoke(api, playerUuid, amount);
+            return addXPMethod.getReturnType() == void.class || Boolean.TRUE.equals(result);
         } catch (Exception e) {
             LOGGER.warn("grantXP failed for {}: {}", playerUuid, e.getMessage());
             return false;

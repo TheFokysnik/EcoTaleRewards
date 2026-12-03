@@ -216,19 +216,7 @@ public class RewardService {
      * Check permission with wildcard support for Hytale's default permission system.
      */
     private static boolean hasPermWithWildcard(CommandSender sender, String perm) {
-        if (sender.hasPermission(perm)) return true;
-        String[] parts = perm.split("\\.");
-        for (int i = parts.length - 1; i >= 1; i--) {
-            StringBuilder sb = new StringBuilder();
-            for (int j = 0; j < i; j++) {
-                if (j > 0) sb.append('.');
-                sb.append(parts[j]);
-            }
-            sb.append(".*");
-            if (sender.hasPermission(sb.toString())) return true;
-        }
-        if (sender.hasPermission("*")) return true;
-        return PermissionHelper.getInstance().hasPermission(sender.getUuid(), perm);
+        return com.crystalrealm.compat.PermissionResolver.hasPermission(sender, perm);
     }
 
     /** Injects the economy bridge after provider activation. */
@@ -375,7 +363,7 @@ public class RewardService {
             } catch (Exception ignored) {}
             // Fallback to Player.getDisplayName()
             try {
-                String displayName = player.getDisplayName();
+                String displayName = player.getPlayerRef().getUsername();
                 if (displayName != null && !displayName.isEmpty()) {
                     return displayName;
                 }

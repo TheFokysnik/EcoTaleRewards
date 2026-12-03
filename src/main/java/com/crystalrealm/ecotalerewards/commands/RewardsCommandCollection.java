@@ -1,6 +1,7 @@
 package com.crystalrealm.ecotalerewards.commands;
 
 import com.crystalrealm.ecotalerewards.calendar.CalendarService;
+import com.crystalrealm.ecotalerewards.calendar.CalendarResetService;
 import com.crystalrealm.ecotalerewards.config.ConfigManager;
 import com.crystalrealm.ecotalerewards.config.RewardsConfig;
 import com.crystalrealm.ecotalerewards.gui.AdminRewardsGui;
@@ -56,9 +57,9 @@ import java.util.concurrent.CompletableFuture;
  *
  * @version 1.0.0
  */
-public class RewardsCommandCollection extends AbstractCommandCollection {
+public class RewardsCommandCollection extends com.crystalrealm.compat.PluginCommandCollection {
 
-    private static final PluginLogger LOGGER = PluginLogger.forEnclosingClass();
+    private static final PluginLogger PLOG = PluginLogger.forEnclosingClass();
 
     private static final Set<String> COMMAND_KEYWORDS = Set.of(
             "rewards", "calendar", "claim", "info", "admin",
@@ -106,6 +107,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
         addSubCommand(new InfoSubCommand());
         addSubCommand(new AdminSubCommand());
         addSubCommand(new ResetSubCommand());
+        addSubCommand(new ResetCalendarSubCommand());
         addSubCommand(new ReloadSubCommand());
         addSubCommand(new LangSwitchSubCommand("langen", "en", "Switch to English"));
         addSubCommand(new LangSwitchSubCommand("langru", "ru", "Переключить на русский"));
@@ -120,7 +122,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards calendar — open calendar GUI
     // ═════════════════════════════════════════════════════════
 
-    private class CalendarSubCommand extends AbstractAsyncCommand {
+    private class CalendarSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         CalendarSubCommand() { super("calendar", "Open daily rewards calendar"); }
 
         @Override
@@ -138,7 +140,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards claim — claim daily reward (CLI)
     // ═════════════════════════════════════════════════════════
 
-    private class ClaimSubCommand extends AbstractAsyncCommand {
+    private class ClaimSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         ClaimSubCommand() { super("claim", "Claim today's daily reward"); }
 
         @Override
@@ -149,79 +151,81 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
 
             UUID uuid = sender.getUuid();
             PlayerRewardData prd = storage.loadOrCreate(uuid);
-            LocalDate today = LocalDate.now();
-            RewardsConfig config = configManager.getConfig();
+        synchronized (prd) {
+                LocalDate today = LocalDate.now();
+                RewardsConfig config = configManager.getConfig();
 
-            // Anti-abuse
-            String abuseReason = antiAbuse.checkCanClaim(prd, today);
-            if (abuseReason != null) {
-                String msg = switch (abuseReason) {
-                    case "min_online"  -> L(sender, "error.min_online",
-                            "minutes", String.valueOf(config.getAntiAbuse().getMinOnlineMinutes()));
-                    case "cooldown"    -> L(sender, "error.cooldown");
-                    case "max_claims"  -> L(sender, "error.max_claims");
-                    default            -> L(sender, "error.generic");
-                };
+                // Anti-abuse
+                String abuseReason = antiAbuse.checkCanClaim(prd, today);
+                if (abuseReason != null) {
+                    String msg = switch (abuseReason) {
+                        case "min_online"  -> L(sender, "error.min_online",
+                                "minutes", String.valueOf(config.getAntiAbuse().getMinOnlineMinutes()));
+                        case "cooldown"    -> L(sender, "error.cooldown");
+                        case "max_claims"  -> L(sender, "error.max_claims");
+                        default            -> L(sender, "error.generic");
+                    };
+                    context.sendMessage(msg(msg));
+                    return done();
+                }
+
+                // Calendar check
+                if (!calendarService.canClaim(prd, today)) {
+                    context.sendMessage(msg(L(sender, "error.already_claimed")));
+                    return done();
+                }
+
+                int day = prd.getCurrentDay();
+                RewardDay rewardDay = calendarService.getRewardForDay(day);
+                if (rewardDay == null) {
+                    context.sendMessage(msg(L(sender, "error.no_reward")));
+                    return done();
+                }
+
+                // Streak
+                streakService.incrementStreak(prd);
+                double streakMult = streakService.calculateMultiplier(prd.getStreak());
+                double vipMult = rewardService.getVipMultiplier(uuid, sender);
+
+                // Issue reward
+                rewardService.issueDayReward(uuid, rewardDay, vipMult, streakMult);
+                calendarService.markClaimed(prd, day, today);
+                antiAbuse.recordClaim(uuid);
+
+                // Milestone
+                StreakMilestone milestone = streakService.checkMilestone(prd.getStreak());
+                if (milestone != null) {
+                    rewardService.issueMilestoneReward(uuid, milestone, vipMult);
+                }
+
+                storage.savePlayer(uuid);
+
+                // Output
+                String coinStr = MessageUtil.formatCoins(rewardDay.getCoins());
+                String msg = L(sender, "success.claimed",
+                        "day", String.valueOf(day),
+                        "coins", coinStr,
+                        "xp", String.valueOf(rewardDay.getXp()));
                 context.sendMessage(msg(msg));
+
+                if (milestone != null) {
+                    context.sendMessage(msg(L(sender, "success.milestone",
+                            "days", String.valueOf(milestone.getDays()),
+                            "bonus", MessageUtil.formatCoins(milestone.getBonusCoins()))));
+                }
+
+                PLOG.info("[rewards claim] {} claimed day {} (streak={}, mult={})",
+                        uuid, day, prd.getStreak(), String.format("%.2f", streakMult));
                 return done();
-            }
-
-            // Calendar check
-            if (!calendarService.canClaim(prd, today)) {
-                context.sendMessage(msg(L(sender, "error.already_claimed")));
-                return done();
-            }
-
-            int day = prd.getCurrentDay();
-            RewardDay rewardDay = calendarService.getRewardForDay(day);
-            if (rewardDay == null) {
-                context.sendMessage(msg(L(sender, "error.no_reward")));
-                return done();
-            }
-
-            // Streak
-            streakService.incrementStreak(prd);
-            double streakMult = streakService.calculateMultiplier(prd.getStreak());
-            double vipMult = rewardService.getVipMultiplier(uuid, sender);
-
-            // Issue reward
-            rewardService.issueDayReward(uuid, rewardDay, vipMult, streakMult);
-            calendarService.markClaimed(prd, day, today);
-            antiAbuse.recordClaim(uuid);
-
-            // Milestone
-            StreakMilestone milestone = streakService.checkMilestone(prd.getStreak());
-            if (milestone != null) {
-                rewardService.issueMilestoneReward(uuid, milestone, vipMult);
-            }
-
-            storage.savePlayer(uuid);
-
-            // Output
-            String coinStr = MessageUtil.formatCoins(rewardDay.getCoins());
-            String msg = L(sender, "success.claimed",
-                    "day", String.valueOf(day),
-                    "coins", coinStr,
-                    "xp", String.valueOf(rewardDay.getXp()));
-            context.sendMessage(msg(msg));
-
-            if (milestone != null) {
-                context.sendMessage(msg(L(sender, "success.milestone",
-                        "days", String.valueOf(milestone.getDays()),
-                        "bonus", MessageUtil.formatCoins(milestone.getBonusCoins()))));
-            }
-
-            LOGGER.info("[rewards claim] {} claimed day {} (streak={}, mult={})",
-                    uuid, day, prd.getStreak(), String.format("%.2f", streakMult));
-            return done();
         }
+    }
     }
 
     // ═════════════════════════════════════════════════════════
     //  /rewards info — show player progress
     // ═════════════════════════════════════════════════════════
 
-    private class InfoSubCommand extends AbstractAsyncCommand {
+    private class InfoSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         InfoSubCommand() { super("info", "Show your reward progress"); }
 
         @Override
@@ -282,7 +286,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards admin — open admin GUI
     // ═════════════════════════════════════════════════════════
 
-    private class AdminSubCommand extends AbstractAsyncCommand {
+    private class AdminSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         AdminSubCommand() { super("admin", "Open admin settings GUI"); }
 
         @Override
@@ -291,7 +295,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
             CommandSender sender = context.sender();
             if (!checkPerm(sender, context, "ecotalerewards.admin")) return done();
 
-            LOGGER.info("[rewards admin] sender={}", sender.getDisplayName());
+            PLOG.info("[rewards admin] sender={}", sender.getUsername());
             openGuiForSender(context, sender, true);
             return done();
         }
@@ -301,7 +305,45 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards reset <uuid> — admin: reset player data
     // ═════════════════════════════════════════════════════════
 
-    private class ResetSubCommand extends AbstractAsyncCommand {
+    private class ResetCalendarSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
+        ResetCalendarSubCommand() {
+            super("resetcalendar", "Restart calendar without erasing streaks or statistics");
+            setAllowsExtraArguments(true);
+        }
+
+        @Override public CompletableFuture<Void> executeAsync(CommandContext context) {
+            CommandSender sender = context.sender();
+            if (!checkPerm(sender, context, "ecotalerewards.admin")) return done();
+            String input = context.getInputString();
+            String[] tokens = input == null ? new String[0] : input.trim().split("\\s+");
+            int index = -1;
+            for (int i = 0; i < tokens.length; i++) {
+                if ("resetcalendar".equalsIgnoreCase(tokens[i].replaceFirst("^/", ""))) { index = i; break; }
+            }
+            int count = tokens.length - index - 1;
+            if (index < 0 || count < 1 || count > 2 ||
+                    (count == 2 && !"confirm".equalsIgnoreCase(tokens[index + 2]))) {
+                context.sendMessage(msg(L(sender, "cmd.reset_calendar.usage")));
+                return done();
+            }
+            UUID target = CalendarResetService.resolveTarget(tokens[index + 1]);
+            if (target == null || !storage.hasPlayer(target)) {
+                context.sendMessage(msg(L(sender, "cmd.reset_calendar.not_found")));
+                return done();
+            }
+            if (count == 1) {
+                context.sendMessage(msg(L(sender, "cmd.reset_calendar.confirm", "uuid", target.toString())));
+                return done();
+            }
+            boolean ok = CalendarResetService.reset(storage, target, LocalDate.now());
+            context.sendMessage(msg(L(sender, ok ? "cmd.reset_calendar.success" : "cmd.reset_calendar.failed",
+                    "uuid", target.toString())));
+            PLOG.info("Calendar-only reset by {} for {}: {}", sender.getUsername(), target, ok);
+            return done();
+        }
+    }
+
+    private class ResetSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         ResetSubCommand() { super("reset", "Reset player reward data"); }
 
         @Override
@@ -320,7 +362,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
                 storage.deletePlayer(targetUuid);
                 context.sendMessage(msg(L(sender, "cmd.reset.success",
                         "uuid", targetUuid.toString())));
-                LOGGER.info("[rewards reset] {} reset player {}", sender.getDisplayName(), targetUuid);
+                PLOG.info("[rewards reset] {} reset player {}", sender.getUsername(), targetUuid);
             } catch (IllegalArgumentException e) {
                 context.sendMessage(msg(L(sender, "cmd.reset.invalid_uuid")));
             }
@@ -333,7 +375,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards reload — admin: reload config
     // ═════════════════════════════════════════════════════════
 
-    private class ReloadSubCommand extends AbstractAsyncCommand {
+    private class ReloadSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         ReloadSubCommand() { super("reload", "Reload configuration"); }
 
         @Override
@@ -361,7 +403,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards langen & /rewards langru
     // ═════════════════════════════════════════════════════════
 
-    private class LangSwitchSubCommand extends AbstractAsyncCommand {
+    private class LangSwitchSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         private final String langCode;
 
         LangSwitchSubCommand(String name, String langCode, String description) {
@@ -384,7 +426,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
     //  /rewards help
     // ═════════════════════════════════════════════════════════
 
-    private class HelpSubCommand extends AbstractAsyncCommand {
+    private class HelpSubCommand extends com.crystalrealm.compat.PluginAsyncCommand {
         HelpSubCommand() { super("help", "Show help"); }
 
         @Override
@@ -402,6 +444,8 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
             context.sendMessage(msg(L(sender, "cmd.help.admin_grant")));
             context.sendMessage(msg(L(sender, "cmd.help.lang")));
             context.sendMessage(msg(L(sender, "cmd.help.help")));
+            if (hasPermWithWildcard(sender, "ecotalerewards.admin"))
+                context.sendMessage(msg(L(sender, "cmd.reset_calendar.usage")));
             context.sendMessage(msg(L(sender, "cmd.help.footer")));
             return done();
         }
@@ -432,7 +476,14 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
                 }
             } catch (Exception ignored) {}
 
-            if (player == null) {
+            // 0.5.7: the command sender for a player IS the PlayerRef — derive the Player entity from it.
+        if (player == null && sender instanceof com.hypixel.hytale.server.core.universe.PlayerRef pr) {
+            com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> r = pr.getReference();
+            if (r != null && r.isValid()) {
+                player = r.getStore().getComponentConcurrent(r, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
+            }
+        }
+        if (player == null) {
                 // Second fallback: try casting the underlying sender
                 try {
                     java.lang.reflect.Method getHandle = sender.getClass().getMethod("getHandle");
@@ -444,17 +495,24 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
             }
         }
 
+        // 0.5.7: the command sender for a player IS the PlayerRef — derive the Player entity from it.
+        if (player == null && sender instanceof com.hypixel.hytale.server.core.universe.PlayerRef pr) {
+            com.hypixel.hytale.component.Ref<com.hypixel.hytale.server.core.universe.world.storage.EntityStore> r = pr.getReference();
+            if (r != null && r.isValid()) {
+                player = r.getStore().getComponentConcurrent(r, com.hypixel.hytale.server.core.entity.entities.Player.getComponentType());
+            }
+        }
         if (player == null) {
-            LOGGER.warn("[rewards {}] Could not resolve Player from sender: {} (class: {})",
-                    label, sender.getDisplayName(), sender.getClass().getName());
+            PLOG.warn("[rewards {}] Could not resolve Player from sender: {} (class: {})",
+                    label, sender.getUsername(), sender.getClass().getName());
             context.sendMessage(msg("<red>Failed to resolve player entity.</red>"));
             return;
         }
 
         Ref<EntityStore> ref = player.getReference();
         if (ref == null || !ref.isValid()) {
-            LOGGER.warn("[rewards {}] Player ref is null/invalid for {}",
-                    label, sender.getDisplayName());
+            PLOG.warn("[rewards {}] Player ref is null/invalid for {}",
+                    label, sender.getUsername());
             context.sendMessage(msg("<red>Player reference is not available. Try again.</red>"));
             return;
         }
@@ -489,21 +547,21 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
                                         playerRef, ref, store, uuid);
                             }
                         } else {
-                            LOGGER.error("[rewards {}] getComponent returned non-PlayerRef: {}",
+                            PLOG.error("[rewards {}] getComponent returned non-PlayerRef: {}",
                                     label, result != null ? result.getClass().getName() : "null");
                         }
                     } catch (Exception e) {
-                        LOGGER.error("[rewards {}] failed on WorldThread",
+                        PLOG.error("[rewards {}] failed on WorldThread",
                                 label, e);
                     }
                 }, worldExec);
             } else {
-                LOGGER.warn("[rewards {}] World is not an Executor: {}",
+                PLOG.warn("[rewards {}] World is not an Executor: {}",
                         label, worldObj != null ? worldObj.getClass().getName() : "null");
                 context.sendMessage(msg("<red>Failed to open GUI — world context unavailable.</red>"));
             }
         } catch (ReflectiveOperationException e) {
-            LOGGER.error("[rewards {}] reflection failed",
+            PLOG.error("[rewards {}] reflection failed",
                     label, e);
             context.sendMessage(msg("<red>Failed to open GUI.</red>"));
         }
@@ -551,7 +609,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
             }
             return args.isEmpty() ? null : args.get(args.size() - 1);
         } catch (Exception e) {
-            LOGGER.warn("Failed to parse trailing arg: {}", e.getMessage());
+            PLOG.warn("Failed to parse trailing arg: {}", e.getMessage());
         }
         return null;
     }
@@ -577,22 +635,7 @@ public class RewardsCommandCollection extends AbstractCommandCollection {
      *   4) *
      */
     static boolean hasPermWithWildcard(CommandSender sender, String perm) {
-        // 1. Native check (works with LuckPerms, OP, etc.)
-        if (sender.hasPermission(perm)) return true;
-        // 2. Wildcard chain via native: a.b.c → a.b.* → a.* → *
-        String[] parts = perm.split("\\.");
-        for (int i = parts.length - 1; i >= 1; i--) {
-            StringBuilder sb = new StringBuilder();
-            for (int j = 0; j < i; j++) {
-                if (j > 0) sb.append('.');
-                sb.append(parts[j]);
-            }
-            sb.append(".*");
-            if (sender.hasPermission(sb.toString())) return true;
-        }
-        if (sender.hasPermission("*")) return true;
-        // 3. Fallback: resolve from permissions.json groups
-        return PermissionHelper.getInstance().hasPermission(sender.getUuid(), perm);
+        return com.crystalrealm.compat.PermissionResolver.hasPermission(sender, perm);
     }
 
     private static com.hypixel.hytale.server.core.Message msg(String miniMessage) {

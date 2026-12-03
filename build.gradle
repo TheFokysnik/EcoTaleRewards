@@ -3,7 +3,7 @@ plugins {
 }
 
 group = 'com.crystalrealm'
-version = '1.2.0'
+version = '1.2.13'
 
 java {
     sourceCompatibility = JavaVersion.VERSION_17
@@ -16,13 +16,30 @@ repositories {
 
 sourceSets {
     stubs {
-        java.srcDirs = ['src/stubs/java']
+        java {
+            srcDirs = ['src/stubs/java']
+            exclude 'com/hypixel/**'
+        }
+    }
+    calendarChecks {
+        java.srcDirs = ['src/calendarChecks/java']
+        compileClasspath += sourceSets.main.output
+        runtimeClasspath += sourceSets.main.output
     }
 }
+
+def hytaleServerJar = providers.gradleProperty('hytaleServerJar').orElse(providers.provider {
+    def workspaceJar = file('../_serverlib/HytaleServer-0.7.2.jar')
+    workspaceJar.isFile() ? workspaceJar.absolutePath : file('libs/HytaleServer.jar').absolutePath
+})
 
 dependencies {
     // Hytale server stubs (compile-only)
     compileOnly sourceSets.stubs.output
+
+    // Real Hytale server API 0.7.2 (replaces obsolete com/hypixel stubs)
+    compileOnly files(hytaleServerJar)
+    stubsCompileOnly files(hytaleServerJar)
 
     // JSR-305 annotations (@Nonnull, @Nullable)
     compileOnly 'com.google.code.findbugs:jsr305:3.0.2'
@@ -32,7 +49,21 @@ dependencies {
 
     // Stubs need JSR-305 too
     stubsCompileOnly 'com.google.code.findbugs:jsr305:3.0.2'
+    calendarChecksImplementation 'com.google.code.gson:gson:2.10.1'
+    calendarChecksImplementation files(hytaleServerJar)
 }
+
+tasks.register('verifyCalendar', JavaExec) {
+    group = 'verification'
+    description = 'Checks safe calendar reset, persistence, item display and command confirmation'
+    dependsOn tasks.named('calendarChecksClasses')
+    classpath = sourceSets.calendarChecks.runtimeClasspath
+    mainClass = 'com.crystalrealm.ecotalerewards.checks.CalendarChecks'
+    systemProperty 'java.util.logging.manager', 'com.hypixel.hytale.logger.backend.HytaleLogManager'
+    args projectDir.absolutePath
+}
+
+tasks.named('check') { dependsOn tasks.named('verifyCalendar') }
 
 jar {
     archiveBaseName.set('EcoTaleRewards')
@@ -42,4 +73,12 @@ jar {
 
 tasks.withType(JavaCompile).configureEach {
     options.encoding = 'UTF-8'
+}
+
+// Prefer the workspace adapters when building the plugins together.
+def workspaceCompat = file('../_shared/java')
+if (workspaceCompat.isDirectory()) {
+    sourceSets.main.java.srcDir(workspaceCompat)
+} else {
+    sourceSets.main.java.srcDir('src/compat/java')
 }

@@ -46,6 +46,7 @@ public class LangManager {
                 LOGGER.info("Loaded {} messages for locale '{}'.", messages.size(), lang);
             }
         }
+        exportDefaultLangs();
         loadCustomOverrides();
         LOGGER.info("LangManager initialized. Server language: '{}'", serverLang);
     }
@@ -114,6 +115,34 @@ public class LangManager {
     @Nonnull public String getServerLang() { return serverLang; }
 
     // ── Loading ─────────────────────────────────────────────────
+
+    /**
+     * Exports default lang files from JAR to external lang/ folder (only if not already present).
+     * This allows server owners to customize translations without plugin updates.
+     */
+    private void exportDefaultLangs() {
+        Path langDir = dataDirectory.resolve("lang");
+        try {
+            Files.createDirectories(langDir);
+        } catch (IOException e) {
+            LOGGER.error("Failed to create lang directory: {}", e.getMessage());
+            return;
+        }
+
+        for (String lang : SUPPORTED_LANGS) {
+            Path target = langDir.resolve(lang + ".json");
+            if (Files.exists(target)) continue;
+
+            String resourcePath = "lang/" + lang + ".json";
+            try (InputStream is = getClass().getClassLoader().getResourceAsStream(resourcePath)) {
+                if (is == null) continue;
+                Files.copy(is, target);
+                LOGGER.info("Exported default lang file: {}", target.getFileName());
+            } catch (IOException e) {
+                LOGGER.error("Failed to export lang file '{}': {}", lang, e.getMessage());
+            }
+        }
+    }
 
     private Map<String, String> loadLangFile(String langCode) {
         String resourcePath = "lang/" + langCode + ".json";

@@ -9,6 +9,8 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.AtomicMoveNotSupportedException;
 
 /**
  * Manages loading, saving and hot-reloading of JSON configuration.
@@ -40,6 +42,7 @@ public class ConfigManager {
 
             if (Files.exists(configPath)) {
                 loadFromFile(configPath);
+                saveConfig();
             } else {
                 createDefault(configPath);
             }
@@ -75,12 +78,28 @@ public class ConfigManager {
      * Save current config state to disk.
      */
     public void saveConfig() {
+        saveConfigChecked();
+    }
+
+    /** Keep the old file intact if saving an admin draft fails. */
+    public synchronized boolean saveConfigChecked() {
         Path configPath = getConfigPath();
-        try (Writer writer = new OutputStreamWriter(
-                Files.newOutputStream(configPath), StandardCharsets.UTF_8)) {
-            GSON.toJson(config, writer);
-        } catch (IOException e) {
+        Path temporary = null;
+        try {
+            temporary = Files.createTempFile(dataDirectory, "rewards-config-", ".tmp");
+            try (Writer writer = Files.newBufferedWriter(temporary, StandardCharsets.UTF_8)) {
+                GSON.toJson(config, writer);
+            }
+            try { Files.move(temporary, configPath, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING); }
+            catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, configPath, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return true;
+        } catch (IOException | RuntimeException e) {
             LOGGER.error("Failed to save config: {}", e.getMessage());
+            return false;
+        } finally {
+            if (temporary != null) try { Files.deleteIfExists(temporary); } catch (IOException ignored) {}
         }
     }
 

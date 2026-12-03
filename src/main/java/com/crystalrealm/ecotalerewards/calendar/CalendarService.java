@@ -68,53 +68,62 @@ public class CalendarService {
      * @return number of absence days (0 = consecutive login)
      */
     public int processLogin(@Nonnull PlayerRewardData data, @Nonnull LocalDate today) {
-        LocalDate lastLogin = data.getLastLoginDate();
-        data.setLastLoginDate(today);
+        synchronized (data) {
+            LocalDate lastLogin = data.getLastLoginDate();
+            data.setLastLoginDate(today);
 
-        if (lastLogin == null) {
-            // First ever login
-            data.setCurrentDay(1);
-            return 0;
-        }
+            if (data.getCalendarResetDate() != null) {
+                // An offline reset must start at Day 1, not advance immediately on rejoin.
+                // Real login/absence history is still used for streak and return policies.
+                data.setCalendarResetDate(null);
+                return lastLogin == null ? 0 : Math.max(0, (int) ChronoUnit.DAYS.between(lastLogin, today) - 1);
+            }
 
-        if (lastLogin.equals(today)) {
-            // Already logged in today
-            return 0;
-        }
+            if (lastLogin == null) {
+                // First ever login
+                data.setCurrentDay(1);
+                return 0;
+            }
 
-        long daysSinceLastLogin = ChronoUnit.DAYS.between(lastLogin, today);
+            if (lastLogin.equals(today)) {
+                // Already logged in today
+                return 0;
+            }
 
-        if (daysSinceLastLogin == 1) {
-            // Consecutive login — advance calendar
-            advanceDay(data);
-            return 0;
-        }
+            long daysSinceLastLogin = ChronoUnit.DAYS.between(lastLogin, today);
 
-        // Player missed one or more days
-        int absenceDays = (int) daysSinceLastLogin - 1;
-
-        if (config.getCalendar().isStrictMode()) {
-            // Strict mode: any miss resets calendar
-            data.resetCalendar();
-            LOGGER.debug("Strict mode: calendar reset for {} after {} missed day(s)", data.getPlayerUuid(), absenceDays);
-        } else {
-            int graceDays = config.getCalendar().getGraceDays();
-            if (absenceDays <= graceDays) {
-                // Within grace period — just advance to next day
+            if (daysSinceLastLogin == 1) {
+                // Consecutive login — advance calendar
                 advanceDay(data);
-                LOGGER.debug("Grace period: {} missed {} day(s), within grace ({})", data.getPlayerUuid(), absenceDays, graceDays);
+                return 0;
+            }
+
+            // Player missed one or more days
+            int absenceDays = (int) daysSinceLastLogin - 1;
+
+            if (config.getCalendar().isStrictMode()) {
+                // Strict mode: any miss resets calendar
+                data.resetCalendar();
+                LOGGER.debug("Strict mode: calendar reset for {} after {} missed day(s)", data.getPlayerUuid(), absenceDays);
             } else {
-                // Beyond grace — reset if configured, otherwise just advance
-                if (config.getCalendar().isResetOnExpiry()) {
-                    data.resetCalendar();
-                    LOGGER.debug("Calendar reset for {} — missed {} day(s), grace was {}", data.getPlayerUuid(), absenceDays, graceDays);
-                } else {
+                int graceDays = config.getCalendar().getGraceDays();
+                if (absenceDays <= graceDays) {
+                    // Within grace period — just advance to next day
                     advanceDay(data);
+                    LOGGER.debug("Grace period: {} missed {} day(s), within grace ({})", data.getPlayerUuid(), absenceDays, graceDays);
+                } else {
+                    // Beyond grace — reset if configured, otherwise just advance
+                    if (config.getCalendar().isResetOnExpiry()) {
+                        data.resetCalendar();
+                        LOGGER.debug("Calendar reset for {} — missed {} day(s), grace was {}", data.getPlayerUuid(), absenceDays, graceDays);
+                    } else {
+                        advanceDay(data);
+                    }
                 }
             }
-        }
 
-        return absenceDays;
+            return absenceDays;
+        }
     }
 
     /**
@@ -191,6 +200,7 @@ public class CalendarService {
      * Mark a day as claimed and record the claim date.
      */
     public void markClaimed(@Nonnull PlayerRewardData data, int day, @Nonnull LocalDate today) {
+        data.setCalendarResetDate(null);
         data.addClaimedDay(day);
         data.setLastClaimDate(today);
         data.recordClaimToday(today);

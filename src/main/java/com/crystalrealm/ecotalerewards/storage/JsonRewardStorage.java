@@ -10,6 +10,8 @@ import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
+import java.nio.file.AtomicMoveNotSupportedException;
 import java.time.LocalDate;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
@@ -48,21 +50,13 @@ public class JsonRewardStorage implements RewardStorage {
     @Override
     @Nonnull
     public PlayerRewardData loadOrCreate(@Nonnull UUID playerUuid) {
-        PlayerRewardData cached = cache.get(playerUuid);
-        if (cached != null) return cached;
-
-        Path file = playerFile(playerUuid);
-        PlayerRewardData data;
-
-        if (Files.exists(file)) {
-            data = loadFromFile(file, playerUuid);
-            if (data == null) data = new PlayerRewardData(playerUuid);
-        } else {
-            data = new PlayerRewardData(playerUuid);
-        }
-
-        cache.put(playerUuid, data);
-        return data;
+        return cache.computeIfAbsent(playerUuid, uuid -> {
+            Path file = playerFile(uuid);
+            if (!Files.exists(file)) return new PlayerRewardData(uuid);
+            PlayerRewardData data = loadFromFile(file, uuid);
+            if (data == null) throw new IllegalStateException("Rewards data could not be read: " + uuid);
+            return data;
+        });
     }
 
     @Override
@@ -76,6 +70,15 @@ public class JsonRewardStorage implements RewardStorage {
         PlayerRewardData data = cache.get(playerUuid);
         if (data == null) return;
         saveToFile(data);
+    }
+
+    @Override public boolean savePlayerChecked(@Nonnull UUID uuid) {
+        PlayerRewardData data = cache.get(uuid);
+        return data != null && saveToFile(data);
+    }
+
+    @Override public boolean hasPlayer(@Nonnull UUID uuid) {
+        return cache.containsKey(uuid) || Files.isRegularFile(playerFile(uuid));
     }
 
     @Override
@@ -158,6 +161,9 @@ public class JsonRewardStorage implements RewardStorage {
             String lastClaim = getString(json, "lastClaimDate", null);
             if (lastClaim != null) data.setLastClaimDate(LocalDate.parse(lastClaim));
 
+            String resetDate = getString(json, "calendarResetDate", null);
+            if (resetDate != null) data.setCalendarResetDate(LocalDate.parse(resetDate));
+
             if (json.has("claimedDays") && json.get("claimedDays").isJsonArray()) {
                 for (JsonElement el : json.getAsJsonArray("claimedDays")) {
                     data.addClaimedDay(el.getAsInt());
@@ -173,8 +179,10 @@ public class JsonRewardStorage implements RewardStorage {
         }
     }
 
-    private void saveToFile(PlayerRewardData data) {
+    private boolean saveToFile(PlayerRewardData data) {
+        synchronized (data) {
         Path file = playerFile(data.getPlayerUuid());
+        Path temporary = null;
         try {
             Files.createDirectories(file.getParent());
 
@@ -191,6 +199,8 @@ public class JsonRewardStorage implements RewardStorage {
                 json.addProperty("lastLoginDate", data.getLastLoginDate().toString());
             if (data.getLastClaimDate() != null)
                 json.addProperty("lastClaimDate", data.getLastClaimDate().toString());
+            if (data.getCalendarResetDate() != null)
+                json.addProperty("calendarResetDate", data.getCalendarResetDate().toString());
 
             JsonArray claimedArr = new JsonArray();
             for (int day : data.getClaimedDays()) {
@@ -198,12 +208,25 @@ public class JsonRewardStorage implements RewardStorage {
             }
             json.add("claimedDays", claimedArr);
 
+            temporary = Files.createTempFile(file.getParent(), data.getPlayerUuid() + "-", ".tmp");
             try (Writer writer = new OutputStreamWriter(
-                    Files.newOutputStream(file), StandardCharsets.UTF_8)) {
+                    Files.newOutputStream(temporary), StandardCharsets.UTF_8)) {
                 GSON.toJson(json, writer);
             }
-        } catch (IOException e) {
+            try {
+                Files.move(temporary, file, StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING);
+            } catch (AtomicMoveNotSupportedException ignored) {
+                Files.move(temporary, file, StandardCopyOption.REPLACE_EXISTING);
+            }
+            return true;
+        } catch (IOException | JsonIOException e) {
             LOGGER.error("Failed to save player data for {}: {}", data.getPlayerUuid(), e.getMessage());
+            return false;
+        } finally {
+            if (temporary != null) {
+                try { Files.deleteIfExists(temporary); } catch (IOException ignored) {}
+            }
+        }
         }
     }
 

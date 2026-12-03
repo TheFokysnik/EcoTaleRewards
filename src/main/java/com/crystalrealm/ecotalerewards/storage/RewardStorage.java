@@ -27,6 +27,13 @@ public interface RewardStorage {
     /** Save a single player's data. */
     void savePlayer(@Nonnull UUID playerUuid);
 
+    default boolean savePlayerChecked(@Nonnull UUID playerUuid) {
+        savePlayer(playerUuid);
+        return true;
+    }
+
+    default boolean hasPlayer(@Nonnull UUID playerUuid) { return getCached(playerUuid) != null; }
+
     /** Save all cached data to disk. */
     void saveAll();
 

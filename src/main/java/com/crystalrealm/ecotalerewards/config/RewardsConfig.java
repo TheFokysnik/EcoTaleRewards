@@ -50,6 +50,7 @@ public class RewardsConfig {
         private int AutoSaveIntervalMinutes = 5;
         private String EconomyProvider = "ecotale";
         private String LevelProvider = "rpgleveling";
+        private boolean AutoOpenGuiOnJoin = true;
 
         public boolean isDebugMode() { return DebugMode; }
         public void setDebugMode(boolean v) { DebugMode = v; }
@@ -60,6 +61,8 @@ public class RewardsConfig {
         public void setAutoSaveIntervalMinutes(int v) { AutoSaveIntervalMinutes = Math.max(1, v); }
         public String getEconomyProvider() { return EconomyProvider != null ? EconomyProvider : "ecotale"; }
         public String getLevelProvider() { return LevelProvider != null ? LevelProvider : "rpgleveling"; }
+        public boolean isAutoOpenGuiOnJoin() { return AutoOpenGuiOnJoin; }
+        public void setAutoOpenGuiOnJoin(boolean v) { AutoOpenGuiOnJoin = v; }
     }
 
     public static class CalendarSection {
